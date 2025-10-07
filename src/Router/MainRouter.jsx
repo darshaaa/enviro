@@ -2,7 +2,7 @@ import React from "react";
 import { Route, Routes } from "react-router-dom";
 import LandingPage from "../Components/LandingPage";
 import Solutions from "../Components/Solutions";
-import PropertySolutions from "../Components/propertySolutions";
+import PropertySolutions from "../Components/PropertySolutions";
 import OurCompany from "../Components/OurCompany";
 import ContactUsForm from "../Components/ContactusForm";
 
