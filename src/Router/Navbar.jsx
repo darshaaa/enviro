@@ -1,13 +1,13 @@
 import React, { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 
 const navItems = [
   { title: "Home", link: "/" },
-  { title: "Services", link: "services" },
   { title: "property", link: "property" },
-  { title: "Our Company", link: "ourcompany" },
+  { title: "Services", link: "services" },
+  { title: "AboutUs", link: "ourcompany" },
 ];
 
 const Navbar = () => {
@@ -18,80 +18,60 @@ const Navbar = () => {
       initial={{ y: -60, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: [0.25, 1, 0.5, 1] }}
-      className="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-md shadow-md z-50 border-b border-gray-100"
+      className="fixed top-6 left-1/2 transform -translate-x-1/2 w-[95%] md:w-[90%] 
+      bg-gray-500/40 backdrop-blur-md shadow-sm border border-gray-400/40 
+      rounded-full px-6 py-3 z-50"
     >
-      <div className="flex items-center justify-between px-6 md:px-12 py-4">
+      <div className="flex items-center justify-between">
         {/* Left: Logo */}
-        <motion.div
-          whileHover={{ scale: 1.08, rotate: 2 }}
-          transition={{ type: "spring", stiffness: 250 }}
-          className="flex items-center space-x-2"
-        >
-          <motion.img
-            src="https://imgs.search.brave.com/goFBJATHx4MvXwo3J-o85GKe-gw7xtc-HQo1_4n8D5w/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90ZW1w/bGF0ZS5jYW52YS5j/b20vRUFHSnk0dUI2/eFEvMS8wLzE2MDB3/LUE5QVJXcHpvM3hr/LmpwZw"
-            alt="Wunder Logo"
-            className="h-14 w-auto object-cover rounded-md shadow-sm"
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-          />
-          <motion.span
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.4, duration: 0.6 }}
-            className="text-xl md:text-2xl font-bold text-gray-900 tracking-tight"
-          >
-            Wunder
-          </motion.span>
-        </motion.div>
+        <div className="flex items-center space-x-3">
+          <div className="bg-black text-white font-bold text-sm w-10 h-10 flex items-center justify-center rounded-full shadow-sm">
+            SVP
+          </div>
+          <span className="text-white text-[16px] md:text-lg font-medium tracking-wide">
+            SVP Developers & Promoters
+          </span>
+        </div>
 
         {/* Desktop Navigation */}
-        <ul className="hidden md:flex items-center space-x-10 text-[15px] font-semibold text-gray-800">
+        <ul className="hidden md:flex items-center space-x-8 text-[15px] font-medium text-white">
           {navItems.map((item, index) => (
             <motion.li
               key={index}
-              whileHover={{ scale: 1.1, y: -3 }}
+              whileHover={{ scale: 1.05, y: -2 }}
               transition={{ type: "spring", stiffness: 300 }}
-              className="cursor-pointer relative"
+              className="relative cursor-pointer"
             >
               <a
                 href={item.link}
-                className="hover:text-[#83b000] transition-colors duration-300"
+                className="hover:text-white/80 transition-all duration-300"
               >
                 {item.title}
               </a>
-              <motion.span
-                className="absolute bottom-[-5px] left-0 h-[2px] bg-[#83b000] rounded-full"
-                initial={{ width: 0 }}
-                whileHover={{ width: "100%" }}
-                transition={{ duration: 0.3 }}
-              />
             </motion.li>
           ))}
-        </ul>
 
-        {/* Right: Button */}
-        <Link to="/contactus">
-          <motion.button
-            whileHover={{
-              scale: 1.07,
-              backgroundColor: "#83b000",
-              color: "#fff",
-              boxShadow: "0px 6px 25px rgba(131,176,0,0.4)",
-            }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ type: "spring", stiffness: 250 }}
-            className="hidden md:block bg-[#e9ffb2] text-gray-900 font-semibold px-6 py-2 rounded-lg transition duration-300 shadow-sm"
-          >
-            Contact Us
-          </motion.button>
-        </Link>
+          <Link to="/contactus">
+            <motion.button
+              whileHover={{
+                scale: 1.05,
+                boxShadow: "0 0 10px rgba(255,255,255,0.3)",
+              }}
+              whileTap={{ scale: 0.95 }}
+              transition={{ type: "spring", stiffness: 250 }}
+              className="flex items-center space-x-2 bg-white text-gray-900 font-semibold px-5 py-1.5 rounded-full shadow-md hover:bg-gray-100 transition-all duration-300"
+            >
+              <span>Contact Us</span>
+              <ArrowUpRight size={16} className="text-blue-500" />
+            </motion.button>
+          </Link>
+        </ul>
 
         {/* Mobile Menu Icon */}
         <motion.button
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
-          className="md:hidden text-gray-900"
+          className="md:hidden text-white"
           onClick={() => setMenuOpen(!menuOpen)}
         >
           <AnimatePresence mode="wait">
@@ -128,43 +108,39 @@ const Navbar = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
             transition={{ duration: 0.4 }}
-            className="md:hidden absolute top-16 left-0 w-full bg-white/95 backdrop-blur-xl shadow-xl border-t border-gray-200"
+            className="md:hidden mt-3 bg-gray-800/90 backdrop-blur-lg rounded-xl py-5"
           >
-            <motion.ul
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.1 }}
-              className="flex flex-col items-center space-y-6 py-6 text-[16px] font-semibold text-gray-800"
-            >
+            <ul className="flex flex-col items-center space-y-6 text-white text-[16px] font-medium">
               {navItems.map((item, index) => (
                 <motion.li
                   key={index}
                   whileHover={{ scale: 1.1, color: "#83b000" }}
                   transition={{ type: "spring", stiffness: 300 }}
-                  className="flex items-center space-x-2 cursor-pointer"
+                  className="cursor-pointer"
                 >
                   <a
                     href={item.link}
-                    className="hover:text-[#83b000] transition-colors duration-300"
+                    className="hover:text-[#b2ff9e] transition-all duration-300"
                   >
                     {item.title}
                   </a>
                 </motion.li>
               ))}
-
-              <motion.button
-                whileHover={{
-                  scale: 1.05,
-                  backgroundColor: "#83b000",
-                  color: "#fff",
-                }}
-                whileTap={{ scale: 0.95 }}
-                transition={{ type: "spring", stiffness: 250 }}
-                className="mt-4 bg-[#ddf88c] text-gray-900 font-semibold px-6 py-2 rounded-lg shadow-sm"
-              >
-                Get Started
-              </motion.button>
-            </motion.ul>
+              <Link to="/contactus">
+                <motion.button
+                  whileHover={{
+                    scale: 1.05,
+                    backgroundColor: "#fff",
+                    color: "#000",
+                  }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ type: "spring", stiffness: 250 }}
+                  className="bg-[#e9ffb2] text-gray-900 font-semibold px-6 py-2 rounded-full shadow-md mt-2"
+                >
+                  Contact Us
+                </motion.button>
+              </Link>
+            </ul>
           </motion.div>
         )}
       </AnimatePresence>

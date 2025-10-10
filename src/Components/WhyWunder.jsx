@@ -1,7 +1,6 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Award, Clock, Heart } from "lucide-react";
-import { useScroll, useTransform } from "framer-motion";
 
 const ACCENT_COLOR = "#83b000";
 
@@ -26,44 +25,32 @@ const features = [
   },
 ];
 
-// 1. Define the Stagger Container and Item Variants
-const container = {
-  hidden: { opacity: 0 },
+const containerLeft = {
+  hidden: { opacity: 0, x: -80 },
   visible: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.15, // The delay between each child element
-      delayChildren: 0.1, // Small initial delay before the first child starts
-    },
+    x: 0,
+    transition: { staggerChildren: 0.2, delayChildren: 0.1 },
   },
 };
 
-const item = {
-  hidden: { opacity: 0, y: 30 },
+const leftItem = {
+  hidden: { opacity: 0, x: -80 },
   visible: {
     opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.7,
-      ease: [0.2, 0.6, 0.3, 0.9],
-    },
+    x: 0,
+    transition: { duration: 0.8, ease: [0.2, 0.6, 0.3, 0.9] },
   },
 };
 
-// Original card fadeIn variant (will still be used for the right-side cards)
-const fadeIn = (delay = 0) => ({
-  hidden: { opacity: 0, y: 40, scale: 0.95 },
+const rightItem = {
+  hidden: { opacity: 0, x: 80 },
   visible: {
     opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: {
-      duration: 0.8,
-      delay,
-      ease: [0.2, 0.6, 0.3, 0.9],
-    },
+    x: 0,
+    transition: { duration: 0.8, ease: [0.2, 0.6, 0.3, 0.9] },
   },
-});
+};
 
 export default function WhyWunder() {
   const targetRef = React.useRef(null);
@@ -71,120 +58,147 @@ export default function WhyWunder() {
     target: targetRef,
     offset: ["start end", "end start"],
   });
-  const yParallax = useTransform(scrollYProgress, [0, 1], [-60, 60]);
+
+  const yParallax = useTransform(scrollYProgress, [0, 1], [-80, 80]);
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
+  const opacityShift = useTransform(scrollYProgress, [0, 1], [1, 0.8]);
 
   return (
-    <section 
-        ref={targetRef} 
-        className="w-full bg-[#f8f8f8] py-24 px-6 md:px-20 grid md:grid-cols-2 gap-16 items-center overflow-hidden"
+    <motion.section
+      ref={targetRef}
+      style={{
+        background: `radial-gradient(circle at 30% 30%, rgba(240,250,235,0.6), rgba(255,255,255,0.9))`,
+        backgroundPositionY: bgY,
+        opacity: opacityShift,
+      }}
+      className="relative w-full py-24 px-6 md:px-20 grid md:grid-cols-2 gap-16 items-center overflow-hidden"
     >
-      
-      {/* Left Side: Text and Title - Now uses the STAGGERING CONTAINER */}
+      {/* Background accents */}
       <motion.div
-        variants={container} // Apply container variant
+        className="absolute inset-0 bg-gradient-to-br from-white via-[#f6fbe9] to-[#edf8da] -z-10"
+        style={{ y: yParallax }}
+      />
+      <motion.div
+        className="absolute -top-32 -left-24 w-96 h-96 bg-[#83b000]/10 rounded-full blur-3xl"
+        style={{ scale: useTransform(scrollYProgress, [0, 1], [1, 1.3]) }}
+      />
+      <motion.div
+        className="absolute -bottom-32 right-0 w-[400px] h-[400px] bg-[#83b000]/5 rounded-full blur-3xl"
+        style={{ scale: useTransform(scrollYProgress, [0, 1], [1.2, 0.9]) }}
+      />
+
+      {/* LEFT SIDE TEXT (comes from left) */}
+      <motion.div
+        variants={containerLeft}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }} // Trigger early
-        className="max-w-xl space-y-4"
+        viewport={{ once: true, amount: 0.3 }}
+        className="max-w-xl space-y-5"
         style={{ y: yParallax }}
       >
-        <motion.p 
-          variants={item} // Apply item variant
+        <motion.p
+          variants={leftItem}
           className="text-base uppercase tracking-[0.2em] font-bold"
           style={{ color: ACCENT_COLOR }}
         >
           Our Core Difference
         </motion.p>
-        
-        <motion.h2 // Apply item variant
-            variants={item}
-            className="text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight"
+
+        <motion.h2
+          variants={leftItem}
+          className="text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight"
         >
           Get more value out of your properties with{" "}
-          <span 
-            className="inline-block text-transparent"
-            style={{ WebkitTextStroke: `2px ${ACCENT_COLOR}`, color: 'transparent' }}
-          >
-            Wunder
-          </span>
+          <span style={{ color: ACCENT_COLOR }}>Wunder</span>
         </motion.h2>
-        
-        <motion.p // Apply item variant
-            variants={item} 
-            className="text-xl text-gray-600 pt-4"
+
+        <motion.p
+          variants={leftItem}
+          className="text-xl text-gray-700 pt-4 leading-relaxed"
         >
-            We're not just a service provider; we're your dedicated partner in sustainable energy infrastructure.
+          We're not just a service provider; we're your dedicated partner in
+          sustainable energy infrastructure.
         </motion.p>
       </motion.div>
-      {/* --- */}
 
-      {/* Right Side: Animated Feature Cards (Staggered already) */}
-      <div className="flex flex-col space-y-8">
+      {/* RIGHT SIDE CARDS (come from right) */}
+      <div className="flex flex-col space-y-10">
         {features.map((feature, index) => {
           const Icon = feature.icon;
           return (
             <motion.div
               key={index}
-              // This still uses the original staggered fadeIn helper function
-              variants={fadeIn(0.2 + index * 0.2)} 
+              variants={rightItem}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, amount: 0.5 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ delay: index * 0.2 }}
               whileHover={{
-                scale: 1.03,
-                backgroundColor: "rgba(131, 176, 0, 0.05)", 
-                boxShadow: "0 15px 30px rgba(0, 0, 0, 0.1)",
-                transition: { duration: 0.3 },
+                scale: 1.05,
+                y: -5,
+                boxShadow: "0 20px 35px rgba(131,176,0,0.15)",
+                backgroundColor: "rgba(255,255,255,0.97)",
+                transition: { duration: 0.4 },
               }}
-              className="relative flex items-start rounded-2xl border border-gray-100 p-8 bg-white shadow-xl transition-all duration-300 overflow-hidden"
+              style={{
+                y: useTransform(scrollYProgress, [0, 1], [0, -index * 20]),
+              }}
+              className="relative flex items-start rounded-3xl border border-[#e6efc5] p-8 bg-white/90 shadow-xl transition-all duration-500 overflow-hidden backdrop-blur-sm"
             >
-              {/* Decorative Accent behind Icon */}
-              <div 
-                  className="absolute right-0 top-0 w-24 h-24 bg-gradient-to-br from-[#e8ffaa] to-white rounded-bl-full opacity-60"
-                  style={{ transform: 'translate(20%, -20%)' }}
-              ></div>
-
-              {/* Icon Section - Continuous animation */}
+              {/* glowing aura behind icon */}
               <motion.div
-                initial={{ rotate: -10, scale: 0.8 }}
-                animate={{ 
-                    rotate: 0, 
-                    scale: 1, 
-                    transition: { 
-                        duration: 0.6, 
-                        ease: "easeOut", 
-                        delay: 0.2 + index * 0.2 
-                    } 
+                className="absolute top-0 left-0 w-28 h-28 rounded-full bg-[#83b000]/10 blur-2xl"
+                animate={{
+                  scale: [1, 1.2, 1],
+                  opacity: [0.4, 0.8, 0.4],
+                }}
+                transition={{
+                  duration: 4,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              />
+
+              {/* ICON */}
+              <motion.div
+                initial={{ rotate: -15, scale: 0.8 }}
+                animate={{
+                  rotate: 0,
+                  scale: 1,
+                  transition: {
+                    duration: 0.6,
+                    ease: "easeOut",
+                    delay: 0.2 + index * 0.2,
+                  },
                 }}
                 whileInView={{
-                    rotate: [-2, 2, -2],
-                    transition: {
-                        duration: 4,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                    }
+                  rotate: [-3, 3, -3],
+                  transition: {
+                    duration: 4,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  },
                 }}
                 viewport={{ once: true }}
-                className="p-3 mr-6 flex-shrink-0 rounded-xl"
+                className="p-4 mr-6 flex-shrink-0 rounded-xl shadow-md"
                 style={{ backgroundColor: ACCENT_COLOR }}
               >
-                <Icon size={28} className="text-white" />
+                <Icon size={30} className="text-white" />
               </motion.div>
 
-              {/* Text Content */}
+              {/* TEXT */}
               <div>
                 <h3 className="text-xl font-bold text-gray-900 mb-2">
                   {feature.title}
                 </h3>
-                <p className="text-gray-600 text-base leading-relaxed">
+                <p className="text-gray-700 text-base leading-relaxed">
                   {feature.description}
                 </p>
               </div>
-              
             </motion.div>
           );
         })}
       </div>
-    </section>
+    </motion.section>
   );
 }
