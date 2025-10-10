@@ -14,10 +14,8 @@ const RealEstateImageTextSection = () => {
     target: targetRef,
     offset: ["start end", "end start"]
   });
-
-  const yParallax = useTransform(scrollYProgress, [0, 1], [-80, 80]);
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
-  const opacityShift = useTransform(scrollYProgress, [0, 1], [1, 0.8]);
+  const opacityShift = useTransform(scrollYProgress, [0, 1], [1, 0.95]);
 
   // Animation variants
   const textVariants = {
@@ -33,30 +31,12 @@ const RealEstateImageTextSection = () => {
     <motion.section
       ref={targetRef}
       style={{
-        background: `radial-gradient(circle at 30% 30%, rgba(240,250,235,0.6), rgba(255,255,255,0.9))`,
+        background: "#fefefe", // subtle white background
         backgroundPositionY: bgY,
         opacity: opacityShift,
       }}
-      className="min-h-screen flex items-center justify-center py-16 md:py-24 overflow-hidden relative"
+      className="min-h-screen flex items-center justify-center py-16 md:py-24 overflow-hidden"
     >
-      {/* Background gradient layer */}
-      <motion.div
-        className="absolute inset-0 bg-gradient-to-br from-white via-[#f6fbe9] to-[#edf8da] -z-10"
-        style={{ y: yParallax }}
-      />
-
-      {/* Top-left glowing blob */}
-      <motion.div
-        className="absolute -top-32 -left-24 w-96 h-96 bg-[#83b000]/10 rounded-full blur-3xl"
-        style={{ scale: useTransform(scrollYProgress, [0, 1], [1, 1.3]) }}
-      />
-
-      {/* Bottom-right glowing blob */}
-      <motion.div
-        className="absolute -bottom-32 right-0 w-[400px] h-[400px] bg-[#83b000]/5 rounded-full blur-3xl"
-        style={{ scale: useTransform(scrollYProgress, [0, 1], [1.2, 0.9]) }}
-      />
-
       <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
         
         {/* Left Side: Animated Image/Video Placeholder */}
