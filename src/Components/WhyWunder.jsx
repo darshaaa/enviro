@@ -59,7 +59,6 @@ export default function WhyWunder() {
     offset: ["start end", "end start"],
   });
 
-  // Background parallax
   const yParallax = useTransform(scrollYProgress, [0, 1], [-40, 40]);
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
   const opacityShift = useTransform(scrollYProgress, [0, 1], [1, 0.95]);
@@ -68,7 +67,7 @@ export default function WhyWunder() {
     <motion.section
       ref={targetRef}
       style={{
-        background: "#ffffff", // full white background
+        background: "#F4F5EB",
         backgroundPositionY: bgY,
         opacity: opacityShift,
       }}
@@ -76,20 +75,26 @@ export default function WhyWunder() {
     >
       {/* Background layer */}
       <motion.div
-        className="absolute inset-0 bg-white -z-10"
-        style={{ y: yParallax, willChange: "transform" }}
+        className="absolute inset-0 -z-10"
+        style={{ y: yParallax, background: "#F4F5EB", willChange: "transform" }}
       />
 
       {/* Top-left glowing blob */}
       <motion.div
         className="absolute -top-32 -left-24 w-96 h-96 bg-[#83b000]/10 rounded-full blur-3xl"
-        style={{ scale: useTransform(scrollYProgress, [0, 1], [1, 1.3]), willChange: "transform" }}
+        style={{
+          scale: useTransform(scrollYProgress, [0, 1], [1, 1.3]),
+          willChange: "transform",
+        }}
       />
 
       {/* Bottom-right glowing blob */}
       <motion.div
         className="absolute -bottom-32 right-0 w-[400px] h-[400px] bg-[#83b000]/5 rounded-full blur-3xl"
-        style={{ scale: useTransform(scrollYProgress, [0, 1], [1.2, 0.9]), willChange: "transform" }}
+        style={{
+          scale: useTransform(scrollYProgress, [0, 1], [1.2, 0.9]),
+          willChange: "transform",
+        }}
       />
 
       {/* LEFT SIDE TEXT */}
@@ -100,16 +105,28 @@ export default function WhyWunder() {
         viewport={{ once: true, amount: 0.3 }}
         className="max-w-xl space-y-5"
       >
-        <motion.p variants={leftItem} className="text-base uppercase tracking-[0.2em] font-bold" style={{ color: ACCENT_COLOR }}>
+        <motion.p
+          variants={leftItem}
+          className="text-base uppercase tracking-[0.2em] font-bold"
+          style={{ color: ACCENT_COLOR }}
+        >
           Our Core Difference
         </motion.p>
 
-        <motion.h2 variants={leftItem} className="text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight">
-          Get more value out of your properties with <span style={{ color: ACCENT_COLOR }}>Wunder</span>
+        <motion.h2
+          variants={leftItem}
+          className="text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight"
+        >
+          Get more value out of your properties with{" "}
+          <span style={{ color: ACCENT_COLOR }}>Wunder</span>
         </motion.h2>
 
-        <motion.p variants={leftItem} className="text-xl text-gray-700 pt-4 leading-relaxed">
-          We're not just a service provider; we're your dedicated partner in sustainable energy infrastructure.
+        <motion.p
+          variants={leftItem}
+          className="text-xl text-gray-700 pt-4 leading-relaxed"
+        >
+          We're not just a service provider; we're your dedicated partner in
+          sustainable energy infrastructure.
         </motion.p>
       </motion.div>
 
@@ -134,7 +151,7 @@ export default function WhyWunder() {
               }}
               className="relative flex items-start rounded-3xl border border-[#e6efc5] p-8 bg-white/90 shadow-xl transition-all duration-300 overflow-hidden backdrop-blur-sm will-change-transform"
             >
-              {/* glowing aura behind icon */}
+              {/* Glowing aura behind icon */}
               <motion.div
                 className="absolute top-0 left-0 w-28 h-28 rounded-full bg-[#83b000]/10 blur-2xl"
                 animate={{ scale: [1, 1.1, 1], opacity: [0.4, 0.7, 0.4] }}
@@ -147,11 +164,19 @@ export default function WhyWunder() {
                 animate={{
                   rotate: 0,
                   scale: 1,
-                  transition: { duration: 0.5, ease: "easeOut", delay: 0.2 + index * 0.1 },
+                  transition: {
+                    duration: 0.5,
+                    ease: "easeOut",
+                    delay: 0.2 + index * 0.1,
+                  },
                 }}
                 whileInView={{
                   rotate: [-2, 2, -2],
-                  transition: { duration: 4, repeat: Infinity, ease: "easeInOut" },
+                  transition: {
+                    duration: 4,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  },
                 }}
                 viewport={{ once: true }}
                 className="p-4 mr-6 flex-shrink-0 rounded-xl shadow-md"
@@ -162,8 +187,12 @@ export default function WhyWunder() {
 
               {/* TEXT */}
               <div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">{feature.title}</h3>
-                <p className="text-gray-700 text-base leading-relaxed">{feature.description}</p>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">
+                  {feature.title}
+                </h3>
+                <p className="text-gray-700 text-base leading-relaxed">
+                  {feature.description}
+                </p>
               </div>
             </motion.div>
           );

@@ -4,7 +4,7 @@ import { Facebook, Instagram, Twitter, Linkedin, Mail, Phone, MapPin } from "luc
 
 const Footer = () => {
   return (
-    <footer className="bg-[#F8F8F8] text-gray-700 py-12 px-6 border-t border-gray-200">
+    <footer className="bg-[#F4F5EB] text-gray-700 py-12 px-6 border-t border-gray-200">
       <motion.div
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}

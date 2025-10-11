@@ -54,7 +54,7 @@ const PropertyShowcase = () => {
   const opacityText = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
 
   return (
-    <div className="bg-[#F8F8F8] min-h-screen py-16 px-4 sm:px-8 md:px-16 overflow-hidden">
+    <div className="bg-[#F4F5EB] min-h-screen py-16 px-4 sm:px-8 md:px-16 overflow-hidden">
       <div className="max-w-7xl mx-auto">
 
         {/* 🌟 Main Heading */}

@@ -5,9 +5,9 @@ import { Link } from "react-router-dom";
 
 const navItems = [
   { title: "Home", link: "/" },
-  { title: "property", link: "property" },
-  { title: "Services", link: "services" },
-  { title: "AboutUs", link: "ourcompany" },
+  { title: "Property", link: "/property" },
+  { title: "Services", link: "/services" },
+  { title: "About Us", link: "/ourcompany" },
 ];
 
 const Navbar = () => {
@@ -18,7 +18,7 @@ const Navbar = () => {
       initial={{ y: -60, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: [0.25, 1, 0.5, 1] }}
-      className="fixed top-6 left-1/2 transform -translate-x-1/2 w-[95%] md:w-[90%] 
+      className="fixed top-6 left-1/2 transform -translate-x-1/2 w-[95%] md:w-[90%]
       bg-gray-500/40 backdrop-blur-md shadow-sm border border-gray-400/40 
       rounded-full px-6 py-3 z-50"
     >
@@ -42,12 +42,12 @@ const Navbar = () => {
               transition={{ type: "spring", stiffness: 300 }}
               className="relative cursor-pointer"
             >
-              <a
-                href={item.link}
+              <Link
+                to={item.link}
                 className="hover:text-white/80 transition-all duration-300"
               >
                 {item.title}
-              </a>
+              </Link>
             </motion.li>
           ))}
 
@@ -72,7 +72,7 @@ const Navbar = () => {
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
           className="md:hidden text-white"
-          onClick={() => setMenuOpen(!menuOpen)}
+          onClick={() => setMenuOpen((prev) => !prev)}
         >
           <AnimatePresence mode="wait">
             {menuOpen ? (
@@ -100,46 +100,48 @@ const Navbar = () => {
         </motion.button>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Dropdown Menu */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -15 }}
-            transition={{ duration: 0.4 }}
-            className="md:hidden mt-3 bg-gray-800/90 backdrop-blur-lg rounded-xl py-5"
+            key="dropdown"
+            initial={{ opacity: 0, y: -10, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.98 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+            className="absolute top-[100%] left-0 w-full mt-3 
+            bg-gray-500/40 backdrop-blur-xl border border-gray-400/40 
+            rounded-2xl py-6 shadow-lg md:hidden"
           >
             <ul className="flex flex-col items-center space-y-6 text-white text-[16px] font-medium">
               {navItems.map((item, index) => (
                 <motion.li
                   key={index}
-                  whileHover={{ scale: 1.1, color: "#83b000" }}
+                  whileHover={{ scale: 1.1, color: "#b2ff9e" }}
                   transition={{ type: "spring", stiffness: 300 }}
                   className="cursor-pointer"
                 >
-                  <a
-                    href={item.link}
+                  <Link
+                    to={item.link}
+                    onClick={() => setMenuOpen(false)}
                     className="hover:text-[#b2ff9e] transition-all duration-300"
                   >
                     {item.title}
-                  </a>
+                  </Link>
                 </motion.li>
               ))}
-              <Link to="/contactus">
-                <motion.button
-                  whileHover={{
-                    scale: 1.05,
-                    backgroundColor: "#fff",
-                    color: "#000",
-                  }}
-                  whileTap={{ scale: 0.95 }}
-                  transition={{ type: "spring", stiffness: 250 }}
-                  className="bg-[#e9ffb2] text-gray-900 font-semibold px-6 py-2 rounded-full shadow-md mt-2"
-                >
-                  Contact Us
-                </motion.button>
-              </Link>
+
+              <motion.div whileHover={{ scale: 1.05 }}>
+                <Link to="/contactus" onClick={() => setMenuOpen(false)}>
+                  <motion.button
+                    whileTap={{ scale: 0.95 }}
+                    transition={{ type: "spring", stiffness: 250 }}
+                    className="bg-white text-gray-900 font-semibold px-6 py-2 rounded-full shadow-md mt-2 hover:bg-gray-200 transition-all duration-300"
+                  >
+                    Contact Us
+                  </motion.button>
+                </Link>
+              </motion.div>
             </ul>
           </motion.div>
         )}

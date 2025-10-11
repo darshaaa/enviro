@@ -14,7 +14,7 @@ const ConsultationSection = () => {
   });
 
   return (
-    <section className="relative overflow-hidden bg-[#F8F8F8] py-24 md:py-32">
+    <section className="relative overflow-hidden bg-[#F4F5EB] py-24 md:py-32">
       {/* Decorative Background Shapes */}
       {/* <div className="absolute -top-40 -right-40 w-[400px] h-[400px] bg-[#8CC63F]/20 rounded-full blur-3xl"></div>
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#A8E063]/10 rounded-full blur-3xl"></div> */}

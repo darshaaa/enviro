@@ -12,34 +12,45 @@ const RealEstateImageTextSection = () => {
   // Scroll-based transforms
   const { scrollYProgress } = useScroll({
     target: targetRef,
-    offset: ["start end", "end start"]
+    offset: ['start end', 'end start'],
   });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '40%']);
   const opacityShift = useTransform(scrollYProgress, [0, 1], [1, 0.95]);
 
   // Animation variants
   const textVariants = {
     hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } }
+    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: 'easeOut' } },
   };
   const imageVariants = {
     hidden: { opacity: 0, x: -50, scale: 0.95 },
-    visible: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.9, ease: "easeOut", delay: 0.2 } }
+    visible: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.9, ease: 'easeOut', delay: 0.2 } },
   };
 
   return (
     <motion.section
       ref={targetRef}
       style={{
-        background: "#fefefe", // subtle white background
+        background: '#F4F5EB', // 🌿 same soft background color as the other page
         backgroundPositionY: bgY,
         opacity: opacityShift,
       }}
-      className="min-h-screen flex items-center justify-center py-16 md:py-24 overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center py-16 md:py-24 overflow-hidden"
     >
+      {/* Top-left soft glow */}
+      <motion.div
+        className="absolute -top-32 -left-24 w-96 h-96 bg-[#8CC63F]/10 rounded-full blur-3xl -z-10"
+        style={{ y: useTransform(scrollYProgress, [0, 1], [-40, 40]) }}
+      />
+
+      {/* Bottom-right soft glow */}
+      <motion.div
+        className="absolute -bottom-32 right-0 w-[400px] h-[400px] bg-[#8CC63F]/10 rounded-full blur-3xl -z-10"
+        style={{ y: useTransform(scrollYProgress, [0, 1], [20, -20]) }}
+      />
+
       <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
-        
-        {/* Left Side: Animated Image/Video Placeholder */}
+        {/* Left Side: Animated Image/Video */}
         <motion.div
           className="w-full h-80 md:h-[500px] bg-gray-200 rounded-xl overflow-hidden shadow-2xl"
           variants={imageVariants}
@@ -56,7 +67,7 @@ const RealEstateImageTextSection = () => {
           />
         </motion.div>
 
-        {/* Right Side: Animated Text Content */}
+        {/* Right Side: Text Content */}
         <div className="flex flex-col justify-center space-y-6">
           <motion.p
             className="text-sm font-semibold uppercase tracking-wider mb-2"
