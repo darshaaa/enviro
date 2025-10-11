@@ -1,103 +1,52 @@
-// src/components/HeroSection.jsx
 import React from "react";
 import { motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
 
-const HeroSection = ({ startDelay = 0.2 }) => {
-  const ACCENT_COLOR = "#83b000";
-
-  const container = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.12,
-        delayChildren: startDelay,
-      },
-    },
-  };
-
-  const item = {
-    hidden: { y: 50, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.9,
-        ease: [0.25, 1, 0.5, 1],
-      },
-    },
-  };
-
+const Herosection = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-6 md:px-20 bg-black">
+    <div className="relative w-full h-screen overflow-hidden">
       {/* Background Video */}
       <video
-        className="absolute top-0 left-0 w-full h-full object-cover z-0"
+        className="absolute top-0 left-0 w-full h-full object-cover"
+        src="/video/realesatesection.mp4"
         autoPlay
-        loop
         muted
-        playsInline
-      >
-        <source src="/video/realesatesection.mp4" type="video/mp4" />
-      </video>
+        loop
+      ></video>
 
-      {/* Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/20 to-black/40 z-0"></div>
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-black/40"></div>
 
-      {/* Floating Glows */}
-      <motion.div
-        className="absolute w-64 h-64 bg-[#83b000]/20 rounded-full blur-3xl top-10 left-10"
-        animate={{ y: [0, 30, 0], x: [0, 20, 0] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        className="absolute w-80 h-80 bg-[#83b000]/10 rounded-full blur-3xl bottom-20 right-20"
-        animate={{ y: [0, -40, 0], x: [0, -30, 0] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-      />
-
-      {/* Main Content */}
-      <div className="relative z-10 max-w-7xl w-full flex flex-col items-center text-center mt-24 md:mt-72">
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate="visible"
-          className="space-y-6"
+      {/* Center Content */}
+      <div className="relative z-10 flex flex-col justify-center items-center h-full text-center px-6 text-white">
+        <motion.h1
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          className="text-5xl md:text-7xl font-serif tracking-wide "
         >
-          <motion.h1
-            variants={item}
-            className="text-5xl md:text-7xl font-extrabold text-white leading-tight md:leading-[1.2] uppercase w-full"
-          >
-            Discover Your Dream Property
-          </motion.h1>
+          CREATING <br /> HAPPIER <br /> LIVING{" "}
+          <span className="text-amber-400 italic font-signature text-6xl md:text-8xl">
+            Spaces
+          </span>
+        </motion.h1>
 
-          <motion.p
-            variants={item}
-            className="text-lg md:text-xl text-white/80 font-medium max-w-2xl mx-auto"
-          >
-            Find the perfect property in Mysore with trusted, verified listings —
-            from luxury villas to MUDA-approved sites.
-          </motion.p>
-        </motion.div>
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1, duration: 1 }}
+          className="mt-8 text-base md:text-lg text-gray-200 max-w-4xl leading-relaxed"
+        >
+          Step right into the Paradise. It is our deepest desire to make your
+          dream home a reality as we meticulously craft a design that’s useful,
+          aesthetically pleasing, and complements your way of life.
+        </motion.p>
+
+        {/* <p className="mt-10 text-xs text-gray-300">
+          PRM/KA/RERA/1250/304/PR/300923/006296
+        </p> */}
       </div>
-
-      {/* Scroll Indicator */}
-      <motion.div
-        className="absolute bottom-6 left-1/2 transform -translate-x-1/2 text-white/70"
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: [0, 10, 0] }}
-        transition={{
-          duration: 2,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: 1,
-        }}
-      >
-        <ChevronDown size={36} className="animate-pulse" />
-      </motion.div>
-    </section>
+    </div>
   );
 };
 
-export default HeroSection;
+export default Herosection;

@@ -1,152 +1,164 @@
-import React, { useState } from "react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Menu, X } from "lucide-react";
 
-const navItems = [
-  { title: "Home", link: "/" },
-  { title: "Property", link: "/property" },
-  { title: "Services", link: "/services" },
-  { title: "About Us", link: "/ourcompany" },
+// Define your navigation links with their corresponding 'href' values
+const NAV_LINKS = [
+  { name: "HOME", href: "/" },
+  { name: "ABOUT US", href: "/About" },
+  { name: "PROJECTS", href: "/project" },
+  { name: "SERVICES", href: "/services" },
+  // { name: "NEWSLETTER", href: "#newsletter" },
+  { name: "CONTACT", href: "/contact" },
 ];
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Detect scroll
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50); // when user scrolls 50px down
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Function to close the menu and optionally navigate (if using hash links)
+  const handleLinkClick = (href) => {
+    setMenuOpen(false);
+    // Note: If you're using React Router, you'd use a navigation hook here.
+    // For simple hash links, the <a> tag will handle navigation.
+  };
 
   return (
-    <motion.nav
-      initial={{ y: -60, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: [0.25, 1, 0.5, 1] }}
-      className="fixed top-6 left-1/2 transform -translate-x-1/2 w-[95%] md:w-[90%]
-      bg-gray-500/40 backdrop-blur-md shadow-sm border border-gray-400/40 
-      rounded-full px-6 py-3 z-50"
-    >
-      <div className="flex items-center justify-between">
+    <>
+      {/* Navbar with Scroll Effect */}
+      <motion.nav
+        initial={{ y: -30, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.6 }}
+        className={`fixed top-6 left-1/2 -translate-x-1/2 w-[90%] z-50
+          rounded-full border px-6 md:px-10 py-3 
+          flex items-center justify-between transition-all duration-500 
+          shadow-[0_4px_30px_rgba(0,0,0,0.2)]
+          ${scrolled 
+            ? "bg-[#FBF8F0] border-gray-300 text-black" 
+            : "bg-gray-500/80 border-gray-300/40 text-black"
+          }`}
+      >
         {/* Left: Logo */}
-        <div className="flex items-center space-x-3">
-          <div className="bg-black text-white font-bold text-sm w-10 h-10 flex items-center justify-center rounded-full shadow-sm">
-            SVP
-          </div>
-          <span className="text-white text-[16px] md:text-lg font-medium tracking-wide">
-            SVP Developers & Promoters
+        <div className="flex items-center gap-3">
+          <img
+            src="https://imgs.search.brave.com/NCQ_XGFnTeC1VsyNl-NZ-8fnUuN-tcVEhFzWp1P22KI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzcxL2Iz/L2U0LzcxYjNlNDE1/OTg5MmJiMzE5Mjky/YWIzYjc2OTAwOTMw/LmpwZw"
+            alt="JR Logo"
+            className="w-10 h-10 object-contain"
+          />
+          <span
+            className={`text-lg md:text-xl font-semibold tracking-wide transition-colors ${
+              scrolled ? "text-black" : "text-white"
+            }`}
+          >
+            HOUSING
           </span>
         </div>
 
-        {/* Desktop Navigation */}
-        <ul className="hidden md:flex items-center space-x-8 text-[15px] font-medium text-white">
-          {navItems.map((item, index) => (
-            <motion.li
-              key={index}
-              whileHover={{ scale: 1.05, y: -2 }}
-              transition={{ type: "spring", stiffness: 300 }}
-              className="relative cursor-pointer"
-            >
-              <Link
-                to={item.link}
-                className="hover:text-white/80 transition-all duration-300"
-              >
-                {item.title}
-              </Link>
-            </motion.li>
-          ))}
+        {/* Right Section */}
+        <div className="flex items-center gap-6">
+          {/* This is already a link and it's using the hash link for contact */}
+          <a
+            href="/contact"
+            className={`hidden md:block transition-colors ${
+              scrolled ? "text-black/80 hover:text-black" : "text-white/90 hover:text-white"
+            }`}
+          >
+            CONTACT&nbsp;US
+          </a>
 
-          <Link to="/contactus">
-            <motion.button
-              whileHover={{
-                scale: 1.05,
-                boxShadow: "0 0 10px rgba(255,255,255,0.3)",
-              }}
-              whileTap={{ scale: 0.95 }}
-              transition={{ type: "spring", stiffness: 250 }}
-              className="flex items-center space-x-2 bg-white text-gray-900 font-semibold px-5 py-1.5 rounded-full shadow-md hover:bg-gray-100 transition-all duration-300"
-            >
-              <span>Contact Us</span>
-              <ArrowUpRight size={16} className="text-blue-500" />
-            </motion.button>
-          </Link>
-        </ul>
+          {/* Menu Button */}
+          <button
+            onClick={() => setMenuOpen(true)}
+            className={`flex items-center gap-2 px-4 py-2 rounded-full border transition-all duration-300 
+              ${scrolled 
+                ? "border-black/40 text-black hover:bg-black/10" 
+                : "border-white/30 text-white/90 hover:bg-white/20"
+              }`}
+          >
+            <Menu size={18} />
+            <span className="text-sm font-medium tracking-wide">MENU</span>
+          </button>
+        </div>
+      </motion.nav>
 
-        {/* Mobile Menu Icon */}
-        <motion.button
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          className="md:hidden text-white"
-          onClick={() => setMenuOpen((prev) => !prev)}
-        >
-          <AnimatePresence mode="wait">
-            {menuOpen ? (
-              <motion.div
-                key="close"
-                initial={{ rotate: -90, opacity: 0 }}
-                animate={{ rotate: 0, opacity: 1 }}
-                exit={{ rotate: 90, opacity: 0 }}
-                transition={{ duration: 0.3 }}
-              >
-                <X size={26} />
-              </motion.div>
-            ) : (
-              <motion.div
-                key="menu"
-                initial={{ rotate: 90, opacity: 0 }}
-                animate={{ rotate: 0, opacity: 1 }}
-                exit={{ rotate: -90, opacity: 0 }}
-                transition={{ duration: 0.3 }}
-              >
-                <Menu size={26} />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.button>
-      </div>
-
-      {/* Mobile Dropdown Menu */}
+      {/* Overlay Menu */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            key="dropdown"
-            initial={{ opacity: 0, y: -10, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.98 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
-            className="absolute top-[100%] left-0 w-full mt-3 
-            bg-gray-500/40 backdrop-blur-xl border border-gray-400/40 
-            rounded-2xl py-6 shadow-lg md:hidden"
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{ duration: 0.5, ease: "easeInOut" }}
+            className="fixed inset-0 bg-gray-900 z-[60] flex flex-col justify-center items-center text-white"
           >
-            <ul className="flex flex-col items-center space-y-6 text-white text-[16px] font-medium">
-              {navItems.map((item, index) => (
-                <motion.li
-                  key={index}
-                  whileHover={{ scale: 1.1, color: "#b2ff9e" }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                  className="cursor-pointer"
-                >
-                  <Link
-                    to={item.link}
-                    onClick={() => setMenuOpen(false)}
-                    className="hover:text-[#b2ff9e] transition-all duration-300"
-                  >
-                    {item.title}
-                  </Link>
-                </motion.li>
-              ))}
+            {/* Close Button */}
+            <button
+              onClick={() => setMenuOpen(false)}
+              className="absolute top-8 right-10 text-white/80 hover:text-white transition"
+            >
+              <X size={32} />
+            </button>
 
-              <motion.div whileHover={{ scale: 1.05 }}>
-                <Link to="/contactus" onClick={() => setMenuOpen(false)}>
-                  <motion.button
-                    whileTap={{ scale: 0.95 }}
-                    transition={{ type: "spring", stiffness: 250 }}
-                    className="bg-white text-gray-900 font-semibold px-6 py-2 rounded-full shadow-md mt-2 hover:bg-gray-200 transition-all duration-300"
+            {/* Links - Now mapped with href */}
+            <motion.ul
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.5 }}
+              className="space-y-6 text-3xl md:text-5xl text-center font-light tracking-wide"
+            >
+              {NAV_LINKS.map((link) => (
+                <li key={link.name}>
+                  {/* Anchor tag with href and click handler */}
+                  <a
+                    href={link.href}
+                    onClick={() => handleLinkClick(link.href)}
+                    className="hover:text-gray-300 cursor-pointer transition-colors block"
                   >
-                    Contact Us
-                  </motion.button>
-                </Link>
-              </motion.div>
-            </ul>
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+            </motion.ul>
+
+            {/* Contact Info */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.6 }}
+              className="text-center mt-12 space-y-3 text-sm text-gray-400"
+            >
+              <p>
+                Contact Us: <span className="underline cursor-pointer">test@gmail.com</span>
+              </p>
+              <p>Call: +91 9590 616 666</p>
+              <p>WhatsApp: +91 9590 616 666</p>
+              {/* <p>
+                Download <span className="underline cursor-pointer">BROCHURE</span>
+              </p> */}
+
+              <div className="flex justify-center space-x-6 mt-4 text-xl">
+                <i className="fa-brands fa-facebook"></i>
+                <i className="fa-brands fa-instagram"></i>
+                <i className="fa-brands fa-linkedin"></i>
+                <i className="fa-brands fa-youtube"></i>
+                <i className="fa-brands fa-twitter"></i>
+              </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </>
   );
 };
 
