@@ -1,13 +1,12 @@
 import React from "react";
 import Navbar from "../Router/Navbar";
-import Herosection from "./Herosection";
+import Herosection from "./HeroSection";
 import ProjectOverviewSection from "./ProjectOverviewSection";
 import TestimonialCarousel from "./TestimonialCarousel";
 import WhyChooseUsSection from "./WhyChooseUsSection";
 import AboutUsStorySection from "./AboutUsStorySection";
 import LeadershipTimeline from "./LeadershipTimeline";
 import Footer from "./Footer";
-import ContactUs from "./ContactUs";
 
 const LandingPage = () => {
   return (
