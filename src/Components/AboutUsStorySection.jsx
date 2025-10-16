@@ -12,35 +12,35 @@ const ACCENT_COLOR_BROWN = '#7D5A4C';
 // --- Data for the Image Gallery ---
 const galleryImages = [
   {
-    src: "https://images.unsplash.com/photo-1582407947304-fd86f028f716?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1296",
+    src: "https://images.unsplash.com/photo-1607109792980-a507686ae731?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1171",
     alt: "Global housing community statue",
     caption: "Our Global Vision",
     delay: 0.2,
     initialY: 0,
   },
   {
-    src: "https://images.unsplash.com/photo-1605146769289-440113cc3d00?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170",
+    src: "https://images.unsplash.com/photo-1747854805840-9be7d5e360e6?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1171",
     alt: "Community entrance with gate",
     caption: "Welcoming Neighborhoods",
     delay: 0.4,
     initialY: 30,
   },
   {
-    src: "https://plus.unsplash.com/premium_photo-1689609950112-d66095626efb?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687",
+    src: "https://images.unsplash.com/photo-1587745890135-20db8c79b027?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170",
     alt: "Billiards table in recreation room",
     caption: "Recreational Spaces",
     delay: 0.6,
     initialY: 0,
   },
   {
-    src: "https://plus.unsplash.com/premium_photo-1680281937048-735543c5c0f7?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=722",
+    src: "https://imgs.search.brave.com/60W21_hE5goZLj3yuocc7sxBu7uobt1-fpDbC2hdXt4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9sc2Nk/bi5ibG9iLmNvcmUu/d2luZG93cy5uZXQv/cHJvcGVydHkvcmVh/bGVzdGF0ZWFkLzAx/XzA4XzIwMjVfMTBf/NDlfMDBfMTAwMDA3/NDc0OS5qcGc",
     alt: "Person jogging on a pathway",
     caption: "Green Pathways",
     delay: 0.8,
     initialY: 30,
   },
   {
-    src: "https://images.unsplash.com/photo-1494526585095-c41746248156?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170",
+    src: "https://imgs.search.brave.com/3sYP89-zypSB9oMRqwAs0xQ18OWQdduyI0_uoq7Uq0w/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzlkL2Qz/LzQ2LzlkZDM0NjRh/ZWQ3ZTM5M2E5M2Qz/MDgzZTIzMDU3NjQ4/LmpwZw",
     alt: "Modern row houses at dusk",
     caption: "Modern Living",
     delay: 1.0,
@@ -117,9 +117,9 @@ const AboutUsStorySection = () => {
             whileInView="visible"
             viewport={{ once: true, amount: 0.5 }}
           >
-            HOUSING IS, FIRST AND FOREMOST, ABOUT <br />
-            HOUSES, PEOPLE, NEIGHBORHOODS, AND <br />
-            CITIES WITH RICH <motion.span
+            FIND YOUR PERFECT PLOT <br />
+            IN THRIVING NEIGHBORHOODS<br />
+             AND CITIES LIKE MYSORE & BANGALORE <motion.span
               className="inline-block font-script italic relative z-10"
               style={{ color: ACCENT_COLOR_GOLD_TEXT, fontFamily: 'serif' }}
               variants={textVariants}

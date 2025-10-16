@@ -54,14 +54,14 @@ const Navbar = () => {
           <img
             src="https://imgs.search.brave.com/NCQ_XGFnTeC1VsyNl-NZ-8fnUuN-tcVEhFzWp1P22KI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzcxL2Iz/L2U0LzcxYjNlNDE1/OTg5MmJiMzE5Mjky/YWIzYjc2OTAwOTMw/LmpwZw"
             alt="JR Logo"
-            className="w-10 h-10 object-contain"
+            className="w-10 h-10 object-contain rounded-2xl"
           />
           <span
             className={`text-lg md:text-xl font-semibold tracking-wide transition-colors ${
               scrolled ? "text-black" : "text-white"
             }`}
           >
-            HOUSING
+           TrueValue
           </span>
         </div>
 
@@ -139,10 +139,10 @@ const Navbar = () => {
               className="text-center mt-12 space-y-3 text-sm text-gray-400"
             >
               <p>
-                Contact Us: <span className="underline cursor-pointer">test@gmail.com</span>
+                Contact Us: <span className="underline cursor-pointer">TrueValue@gmail.com</span>
               </p>
-              <p>Call: +91 9590 616 666</p>
-              <p>WhatsApp: +91 9590 616 666</p>
+              <p>Call: +91 8431263217</p>
+              <p>WhatsApp: +91 8431263217</p>
               {/* <p>
                 Download <span className="underline cursor-pointer">BROCHURE</span>
               </p> */}
