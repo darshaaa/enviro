@@ -8,53 +8,63 @@ import Footer from "./Footer";
 const ONGOING_PROJECTS = [
   {
     id: 1,
-    name: "Royal Greens",
-    location: "Hootagalli, Mysore",
-    type: "Luxury Villa Plots",
-    details: "Plots from 1500 Sq. Ft. at ₹ 95 Lakh*",
-    extra: ["80%-85% loan available", "Top-rated plots in Mysore", "Gated community with amenities"],
-    image:
-      "https://images.unsplash.com/photo-1607109792980-a507686ae731?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1171",
+    name: "My Nagar Sites Mysore by SVP Developers",
+    location: "My Nagar Layout, Bannur Road, Mysore",
+    type: "MUDA Approved Residential Layout",
+    details: "30x40 | 30x50 | 40x60 North, East, and West facing sites",
+    extra: ["80%-85% loan available", "Best plot #1 in Bangalore East"],
+    image: "/Img/mynagar.png",
   },
   {
     id: 2,
-    name: "Sapphire Meadows",
-    location: "Off ORR, Bangalore North",
-    type: "Premium Residential Plots",
-    details: "Plots from 1200 Sq. Ft. at ₹ 1.10 Cr*",
-    extra: ["Finance options up to 85%", "Prime location in Bangalore North", "Ready-to-build plots"],
-    image:
-      "https://images.unsplash.com/photo-1747854805840-9be7d5e360e6?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1171",
+    name: "JJ Enclave - Bogadi Road, Mysore",
+    location: "Bogadi Road, Mysore",
+    type: "Flagship Residential Layout",
+    details: "Premium plots in one of Mysore’s fastest-growing areas",
+    extra: [
+      "Home loans up to 80%",
+      "Located in rapidly developing Bogadi area",
+    ],
+    image: "/Img/jjNagar.png",
   },
   {
     id: 3,
-    name: "Lotus Residency",
-    location: "Kanakapura Road, South Bangalore",
-    type: "2 & 3 BHK Apartments",
-    details: "Apartments from ₹ 1.35 Cr*",
-    extra: ["Home loans up to 80%", "Best-selling apartments in South Bangalore", "Modern amenities included"],
-    image:
-      "https://images.unsplash.com/photo-1587745890135-20db8c79b027?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170",
+    name: "Vaishakh Lake View Enclave - Yelawala, Mysore",
+    location: "Yelawala, Mysore",
+    type: "Premium Residential Plots",
+    details: "Ideal for dream homes, commercial ventures, or smart investments",
+    extra: [
+      "Loan available up to 85%",
+      "Prime location in Yelawala, Mysore",
+      "Ideal for residential or commercial investment",
+    ],
+    image: "/Img/Lake.png",
   },
   {
     id: 4,
-    name: "Palm Court Villas",
-    location: "Electronic City, Bangalore",
-    type: "Integrated Villa Development",
-    details: "Villas from ₹ 2.25 Cr*",
-    extra: ["Loan support available", "Prime Electronic City location", "Luxury duplexes with gated security"],
-    image:
-      "https://imgs.search.brave.com/60W21_hE5goZLj3yuocc7sxBu7uobt1-fpDbC2hdXt4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9sc2Nk/bi5ibG9iLmNvcmUu/d2luZG93cy5uZXQv/cHJvcGVydHkvcmVh/bGVzdGF0ZWFkLzAx/XzA4XzIwMjVfMTBf/NDlfMDBfMTAwMDA3/NDc0OS5qcGc",
+    name: "Shivam Layout - Nanjangud Road, Mysore",
+    location: "Nanjangud Road, Mysore",
+    type: "Flagship Residential Layout",
+    details: "Premium plots ideal for home or smart investment opportunities",
+    extra: [
+      "80% loan available",
+      "Prime plots in Nanjangud Road",
+      "Ideal for home or investment",
+    ],
+    image: "/Img/shivma.png",
   },
   {
     id: 5,
-    name: "Nandi Hills View Plots",
-    location: "Nandi Hills Foothills, Near Devanahalli",
-    type: "Premium Weekend Plots",
-    details: "Plots from 1800 Sq. Ft. at ₹ 85 Lakh*",
-    extra: ["Loan available up to 85%", "Best weekend plots near Bangalore", "Scenic views with private access"],
-    image:
-      "https://imgs.search.brave.com/3sYP89-zypSB9oMRqwAs0xQ18OWQdduyI0_uoq7Uq0w/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzlkL2Qz/LzQ2LzlkZDM0NjRh/ZWQ3ZTM5M2E5M2Qz/MDgzZTIzMDU3NjQ4/LmpwZw",
+    name: "Vanasiri - Jettihundi, Mysore",
+    location: "Jettihundi, Mysore",
+    type: "Premium Plotted Development",
+    details: "Ready-to-move premium plots with modern amenities and greenery",
+    extra: [
+      "Loan up to 85%",
+      "Ready-to-move premium plots",
+      "Modern living in a natural setting",
+    ],
+    image: "/Img/vana.png",
   },
 ];
 
@@ -95,7 +105,9 @@ const ProjectCard = ({ project, direction }) => {
 
       {/* Content */}
       <div className="p-6 md:p-8 space-y-3">
-        <div className={`text-xs font-semibold uppercase tracking-wider ${ACCENT_COLOR}`}>
+        <div
+          className={`text-xs font-semibold uppercase tracking-wider ${ACCENT_COLOR}`}
+        >
           <Home size={16} className="inline mr-2 text-gray-500" />
           {project.type}
         </div>

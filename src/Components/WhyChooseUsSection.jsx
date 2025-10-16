@@ -14,20 +14,20 @@ const HIGHLIGHT_COLOR_LIGHT = '#E0CCB8'; // A lighter shade of brown for subtle 
 const features = [
   {
     icon: Award,
-    title: "Award-Winning Expertise",
-    shortDescription: "Unparalleled market knowledge & proven success.",
+    title: "30 Years of Proven Expertise",
+    shortDescription: "Our experience is unparalleled. We understand the evolving needs of our customers and the unique dynamics of the Mysore real estate market.",
     description: "Our seasoned team brings unparalleled market knowledge and a proven track record of successful transactions, ensuring you always get the best outcome.",
   },
   {
     icon: TrendingUp,
-    title: "Maximizing Your Returns",
-    shortDescription: "Data-driven strategies for optimal growth.",
+    title: "Uncompromising Quality",
+    shortDescription: "We are committed to delivering exceptional quality in every aspect of our projects, from meticulous planning and construction to meticulous finishing.",
     description: "We employ data-driven strategies and precise market analysis to ensure your real estate investments yield optimal growth and long-term value.",
   },
   {
     icon: Handshake,
-    title: "Client-Centric Partnership",
-    shortDescription: "Personalized service, built on trust.",
+    title: "Customer-Centric Approach",
+    shortDescription: "Your satisfaction is our ultimate goal. We prioritize open communication, transparency, and personalized service throughout your site-buying journey..",
     description: "Your goals are our priority. We offer personalized service, building strong relationships based on unwavering trust and mutual success.",
   },
   {
@@ -38,14 +38,14 @@ const features = [
   },
   {
     icon: Diamond,
-    title: "Exclusive Property Access",
-    shortDescription: "Access to off-market premium listings.",
+    title: "A Strong Foundation of Values",
+    shortDescription: "Integrity, transparency, and customer satisfaction are the cornerstones of our business philosophy..",
     description: "Gain entry to a curated selection of off-market listings and premium properties not available anywhere else, giving you a competitive edge.",
   },
   {
     icon: Zap,
-    title: "Innovative Marketing",
-    shortDescription: "Cutting-edge strategies for perfect buyers.",
+    title: "Building Sustainable Communities",
+    shortDescription: "We are committed to creating eco-friendly and sustainable living spaces that minimize our environmental impact.",
     description: "From stunning virtual tours to targeted digital campaigns, our cutting-edge marketing attracts the right buyers and tenants efficiently.",
   },
 ];

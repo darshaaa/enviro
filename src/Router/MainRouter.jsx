@@ -7,6 +7,7 @@ import AboutUs from "../Components/AboutUs";
 import OngoingProjects from "../Components/OngoingProjects";
 import ContactUs from "../Components/ContactUs";
 import OurServices from "../Components/ServiceCard";
+// import PrivacyPolicy from "../Components/PrivacyPolicy";
 
 const MainRouter = () => {
   return (
@@ -17,6 +18,7 @@ const MainRouter = () => {
         <Route path="/project" element={<OngoingProjects/>}/>
         <Route path="/services" element={<OurServices/>}/>
         <Route path="/contact" element={<ContactUs/>}/>
+        {/* <Route path="/privacypolicy" element={<PrivacyPolicy/>}/> */}
       </Routes>
     </Suspense>
   );

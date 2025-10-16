@@ -39,13 +39,19 @@ const Footer = () => {
               className="text-2xl font-bold font-serif mb-4"
               style={{ color: PRIMARY_TEXT_COLOR }}
             >
-              HOUSING
+             TrueValue
             </h2>
             <p
               style={{ color: SECONDARY_TEXT_COLOR }}
               className="leading-relaxed"
             >
-              Crafting exceptional digital experiences for a modern world.
+              No./Flat No.: 11203
+              Devasya House
+              4 Th Stage 2nd Phase
+              Vijayanagara Mysuru
+              Karnataka - 570017<br/>
+              Phone: +91 8431263217
+              Email:Truevaluegroups1@gmail.com
             </p>
           </div>
 

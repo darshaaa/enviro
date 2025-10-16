@@ -139,7 +139,7 @@ const Navbar = () => {
               className="text-center mt-12 space-y-3 text-sm text-gray-400"
             >
               <p>
-                Contact Us: <span className="underline cursor-pointer">TrueValue@gmail.com</span>
+                Contact Us: <span className="underline cursor-pointer">Truevaluegroups1@gmail.com</span>
               </p>
               <p>Call: +91 8431263217</p>
               <p>WhatsApp: +91 8431263217</p>

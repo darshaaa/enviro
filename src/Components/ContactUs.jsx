@@ -14,19 +14,19 @@ const CONTACT_INFO = [
   {
     icon: Phone,
     label: "Call Us",
-    detail: "+91 9590 616 616",
-    link: "tel:+919590616616",
+    detail: "+91 8431263217",
+    link: "tel:+918431263217",
   },
   {
     icon: Mail,
     label: "Email Us",
-    detail: "contact@housing.com",
-    link: "mailto:contact@housing.com",
+    detail: "Truevaluegroups1@gmail.com",
+    link: "Truevaluegroups1@gmail.com",
   },
   {
     icon: MapPin,
     label: "Our Office",
-    detail: "123 Prime Avenue, Layout, Bangalore 560001",
+    detail: "No./Flat No: 11203 Devasya House 4 Th Stage 2nd Phase Vijayanagara Mysuru Karnataka - 570017",
     link: "#", // Placeholder for map link
   },
 ];

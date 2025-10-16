@@ -1,13 +1,13 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUp } from 'lucide-react';
+import React from "react";
+import { motion } from "framer-motion";
+import { ArrowRight, ArrowUp } from "lucide-react";
 
 // --- Define Exact Colors from Reference Image ---
-const BACKGROUND_COLOR_GOLD = '#FBF8F0';
-const PRIMARY_TEXT_COLOR = '#333333';
-const SECONDARY_TEXT_COLOR = '#666666';
-const ACCENT_COLOR_BROWN = '#7D5A4C';
-const LINK_HOVER_COLOR = '#B29272';
+const BACKGROUND_COLOR_GOLD = "#FBF8F0";
+const PRIMARY_TEXT_COLOR = "#333333";
+const SECONDARY_TEXT_COLOR = "#666666";
+const ACCENT_COLOR_BROWN = "#7D5A4C";
+const LINK_HOVER_COLOR = "#B29272";
 
 // --- Reusable Project Card Component ---
 const ProjectCard = ({ project, index }) => {
@@ -15,12 +15,21 @@ const ProjectCard = ({ project, index }) => {
 
   const contentVariants = {
     hidden: { opacity: 0, x: isImageLeft ? 50 : -50 },
-    visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: "easeOut" } },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: { duration: 0.8, ease: "easeOut" },
+    },
   };
 
   const imageVariants = {
     hidden: { opacity: 0, x: isImageLeft ? -50 : 50, scale: 0.98 },
-    visible: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.8, ease: "easeOut", delay: 0.2 } },
+    visible: {
+      opacity: 1,
+      x: 0,
+      scale: 1,
+      transition: { duration: 0.8, ease: "easeOut", delay: 0.2 },
+    },
   };
 
   return (
@@ -33,7 +42,9 @@ const ProjectCard = ({ project, index }) => {
     >
       {/* Image Column */}
       <motion.div
-        className={`relative w-full h-[400px] md:h-[650px] overflow-hidden ${isImageLeft ? 'order-1 md:order-1' : 'order-1 md:order-2'}`}
+        className={`relative w-full h-[400px] md:h-[650px] overflow-hidden ${
+          isImageLeft ? "order-1 md:order-1" : "order-1 md:order-2"
+        }`}
         variants={imageVariants}
       >
         <img
@@ -50,22 +61,39 @@ const ProjectCard = ({ project, index }) => {
 
       {/* Text Content Column */}
       <motion.div
-        className={`flex flex-col justify-center space-y-4 md:space-y-6 p-6 md:p-12 lg:p-16 ${isImageLeft ? 'order-2 md:order-2' : 'order-2 md:order-1'}`}
+        className={`flex flex-col justify-center space-y-4 md:space-y-6 p-6 md:p-12 lg:p-16 ${
+          isImageLeft ? "order-2 md:order-2" : "order-2 md:order-1"
+        }`}
         variants={contentVariants}
       >
-        <p className="text-sm uppercase tracking-wider font-medium font-sans" style={{ color: ACCENT_COLOR_BROWN }}>
+        <p
+          className="text-sm uppercase tracking-wider font-medium font-sans"
+          style={{ color: ACCENT_COLOR_BROWN }}
+        >
           {project.category}
         </p>
-        <h3 className="text-3xl md:text-4xl font-serif font-bold leading-tight" style={{ color: PRIMARY_TEXT_COLOR }}>
+        <h3
+          className="text-3xl md:text-4xl font-serif font-bold leading-tight"
+          style={{ color: PRIMARY_TEXT_COLOR }}
+        >
           {project.name}
         </h3>
-        <p className="text-lg md:text-xl font-serif italic" style={{ color: PRIMARY_TEXT_COLOR }}>
+        <p
+          className="text-lg md:text-xl font-serif italic"
+          style={{ color: PRIMARY_TEXT_COLOR }}
+        >
           {project.location}
         </p>
-        <p className="text-base md:text-lg leading-relaxed max-w-lg" style={{ color: SECONDARY_TEXT_COLOR }}>
+        <p
+          className="text-base md:text-lg leading-relaxed max-w-lg"
+          style={{ color: SECONDARY_TEXT_COLOR }}
+        >
           {project.description}
         </p>
-        <p className="text-sm font-mono break-all" style={{ color: SECONDARY_TEXT_COLOR }}>
+        <p
+          className="text-sm font-mono break-all"
+          style={{ color: SECONDARY_TEXT_COLOR }}
+        >
           {project.rera}
         </p>
 
@@ -73,7 +101,9 @@ const ProjectCard = ({ project, index }) => {
         {project.extra && (
           <ul className="mt-2 list-disc list-inside text-gray-700 space-y-1">
             {project.extra.map((point, idx) => (
-              <li key={idx} className="text-sm">{point}</li>
+              <li key={idx} className="text-sm">
+                {point}
+              </li>
             ))}
           </ul>
         )}
@@ -92,8 +122,12 @@ const ProjectCard = ({ project, index }) => {
             href="/project"
             className="text-base underline transition-colors duration-200"
             style={{ color: SECONDARY_TEXT_COLOR }}
-            onMouseOver={e => e.currentTarget.style.color = PRIMARY_TEXT_COLOR}
-            onMouseOut={e => e.currentTarget.style.color = SECONDARY_TEXT_COLOR}
+            onMouseOver={(e) =>
+              (e.currentTarget.style.color = PRIMARY_TEXT_COLOR)
+            }
+            onMouseOut={(e) =>
+              (e.currentTarget.style.color = SECONDARY_TEXT_COLOR)
+            }
           >
             All Projects
           </a>
@@ -107,52 +141,76 @@ const ProjectCard = ({ project, index }) => {
 const ProjectOverviewSection = () => {
   const projects = [
     {
-      name: "ONE EAST",
-      category: "Lifestyle Villas Plots",
-      location: "Between Whitefield & Hoskote, Bangalore East",
-      description: "2800 sq.ft to 5600 sq.ft BUA. 4/5 Bhk Villas on 35'X40' | 35'X50' | 35'X57' | 40'X60' | 40'X70' Plots",
-      rera: "PRM/KA/RERA/1250/304/PR/161224/007298",
-      imageUrl: "https://images.unsplash.com/photo-1607109792980-a507686ae731?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1171",
+      name: "My Nagar Sites Mysore by SVP Developers",
+      category: "SVP Developers & Promoters presents MUDA Approved",
+      location: "My Nagar Layout” Bannur Road, Mysore",
+      description:
+        "At ‘My Nagar Layout’ you get site facing of North, East, West with dimensions being 30*40 | 30*50 & 40*60.",
+      rera: "My Nagar Layout” which is surrounded by known Schools, Colleges, Resorts & Residential Layouts. MUDA Approved ‘My Nagar Layout’ offers a rich greenside part of Mysore with wide roads, inclusive of all basic facilities like water, electricity, garden, and more.",
+      imageUrl: "/Img/mynagar.png",
       unitNumber: "#21",
-      extra: ["80%-85% loan available", "Best plot #1 in Bangalore East", "Gated community with amenities"]
+      extra: ["80%-85% loan available", "Best plot #1 in Bangalore East"],
     },
     {
-      name: "The Grand Residence",
-      category: "Luxury Apartments Plots",
-      location: "Central Business District, Downtown Mysore",
-      description: "1200 sq.ft to 2500 sq.ft. 2/3 BHK Apartments with stunning city views. Premium amenities and walking distance to key attractions.",
+      name: "JJ Enclave - Bogadi Road, Mysore",
+      category: "Flagship residential layout on Bogadi Road",
+      location: "Bogadi Road, Mysore",
+      description:
+        "Premium plots for sale in Bogadi Road, Mysore by SVP Developers. A prime investment opportunity in one of Mysore’s fastest-growing areas.",
       rera: "PRM/KA/RERA/1251/450/PR/170101/008001",
-      imageUrl: "https://images.unsplash.com/photo-1747854805840-9be7d5e360e6?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1171",
-      extra: ["Home loans up to 80%", "Best apartment #1 in Mysore", "Premium amenities included"]
+      imageUrl: "/Img/jjNagar.png",
+      extra: [
+        "Home loans up to 80%",
+        "Located in rapidly developing Bogadi area",
+      ],
     },
+
     {
-      name: "Green Valley Enclave",
-      category: "Eco-Friendly Homes Plots",
-      location: "Outer Ring Road, Green Valley Mysore",
-      description: "2000 sq.ft to 4000 sq.ft. 3/4 BHK Eco-Homes with solar panels and rainwater harvesting. Serene environment with lush landscapes.",
+      name: "Vaishakh Lake View Enclave - Yelawala, Mysore",
+      category: "Premium residential plots in Yelawala",
+      location: "Yelawala, Mysore",
+      description:
+        "Explore premium sites for sale in Yelawala, Mysore by SVP Developers & Promoters. Ideal for dream homes, commercial ventures, or smart investments in a fast-developing area.",
       rera: "PRM/KA/RERA/1252/200/PR/170315/009123",
-      imageUrl: "https://images.unsplash.com/photo-1587745890135-20db8c79b027?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170",
+      imageUrl: "/Img/Lake.png",
       unitNumber: "#A7",
-      extra: ["Loan available up to 85%", "Eco-friendly plots #1 in Mysore", "Solar-powered villas included"]
+      extra: [
+        "Loan available up to 85%",
+        "Prime location in Yelawala, Mysore",
+        "Ideal for residential or commercial investment",
+      ],
     },
+
     {
-      name: "Skyline Towers",
-      category: "Premium Plots",
-      location: "Financial District, Tech Hub Mysore",
-      description: "1500 sq.ft to 3000 sq.ft. Modern 2/3 BHK Condos with smart home features. Rooftop pool, gym, and concierge services.",
+      name: "Shivam Layout - Nanjangud Road, Mysore",
+      category: "Flagship residential layout on Nanjangud Road",
+      location: "Nanjangud Road, Mysore",
+      description:
+        "Premium plots for sale in Nanjangud Road, Mysore by SVP Developers. A perfect opportunity to build your dream home or make a smart investment in a fast-growing area.",
       rera: "PRM/KA/RERA/1253/600/PR/180520/010005",
-      imageUrl: "https://imgs.search.brave.com/60W21_hE5goZLj3yuocc7sxBu7uobt1-fpDbC2hdXt4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9sc2Nk/bi5ibG9iLmNvcmUu/d2luZG93cy5uZXQv/cHJvcGVydHkvcmVh/bGVzdGF0ZWFkLzAx/XzA4XzIwMjVfMTBf/NDlfMDBfMTAwMDA3/NDc0OS5qcGc",
-      extra: ["80% loan available", "Best plot #1 in Tech Hub", "Smart home features included"]
+      imageUrl: "/Img/shivma.png",
+      extra: [
+        "80% loan available",
+        "Prime plots in Nanjangud Road",
+        "Ideal for home or investment",
+      ],
     },
+
     {
-      name: "Heritage Row Houses",
-      category: "Classic Townhomes Plots",
-      location: "Heritage Mysore",
-      description: "1800 sq.ft to 3500 sq.ft. 3/4 BHK Townhomes with classic architecture and modern interiors. Close to historical landmarks.",
+      name: "Vanasiri - Jettihundi, Mysore",
+      category: "Premium plotted development near Jettihundi",
+      location: "Jettihundi, Mysore",
+      description:
+        "Vanasiri by SVP Developers offers ready-to-move premium plots near Jettihundi, Mysore. Perfect for building your dream home with modern amenities and a serene environment.",
       rera: "PRM/KA/RERA/1254/100/PR/190708/011011",
-      imageUrl: "https://imgs.search.brave.com/3sYP89-zypSB9oMRqwAs0xQ18OWQdduyI0_uoq7Uq0w/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzlkL2Qz/LzQ2LzlkZDM0NjRh/ZWQ3ZTM5M2E5M2Qz/MDgzZTIzMDU3NjQ4/LmpwZw",
+      imageUrl:
+        "/Img/vana.png",
       unitNumber: "#C3",
-      extra: ["Loan up to 85%", "Best townhome #1 in Mysore", "Close to heritage landmarks"]
+      extra: [
+        "Loan up to 85%",
+        "Ready-to-move premium plots",
+        "Modern living in a natural setting",
+      ],
     },
   ];
 
@@ -161,14 +219,20 @@ const ProjectOverviewSection = () => {
   };
 
   return (
-    <section style={{ backgroundColor: BACKGROUND_COLOR_GOLD }} className="dark:bg-gray-900">
+    <section
+      style={{ backgroundColor: BACKGROUND_COLOR_GOLD }}
+      className="dark:bg-gray-900"
+    >
       {projects.map((project, index) => (
         <ProjectCard key={index} project={project} index={index} />
       ))}
 
       <motion.button
         className="fixed bottom-8 right-8 p-3 rounded-full shadow-lg z-50 transition-colors duration-200"
-        style={{ backgroundColor: ACCENT_COLOR_BROWN, color: BACKGROUND_COLOR_GOLD }}
+        style={{
+          backgroundColor: ACCENT_COLOR_BROWN,
+          color: BACKGROUND_COLOR_GOLD,
+        }}
         onClick={scrollToTop}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
