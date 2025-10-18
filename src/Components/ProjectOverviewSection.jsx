@@ -1,15 +1,15 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUp } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 
-// --- Define Exact Colors from Reference Image ---
+// --- Color Palette ---
 const BACKGROUND_COLOR_GOLD = "#FBF8F0";
 const PRIMARY_TEXT_COLOR = "#333333";
 const SECONDARY_TEXT_COLOR = "#666666";
 const ACCENT_COLOR_BROWN = "#7D5A4C";
 const LINK_HOVER_COLOR = "#B29272";
 
-// --- Reusable Project Card Component ---
+// --- Project Card Component ---
 const ProjectCard = ({ project, index }) => {
   const isImageLeft = index % 2 === 0;
 
@@ -34,13 +34,13 @@ const ProjectCard = ({ project, index }) => {
 
   return (
     <motion.div
-      className={`grid grid-cols-1 md:grid-cols-2 gap-0 items-stretch w-full`}
+      className="grid grid-cols-1 md:grid-cols-2 gap-0 items-stretch w-full"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.3 }}
       style={{ backgroundColor: BACKGROUND_COLOR_GOLD }}
     >
-      {/* Image Column */}
+      {/* --- Image --- */}
       <motion.div
         className={`relative w-full h-[400px] md:h-[650px] overflow-hidden ${
           isImageLeft ? "order-1 md:order-1" : "order-1 md:order-2"
@@ -49,168 +49,150 @@ const ProjectCard = ({ project, index }) => {
       >
         <img
           src={project.imageUrl}
-          alt={project.name}
-          className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 ease-in-out"
+          alt="Project"
+          className="w-full h-full object-cover transform transition-transform duration-500 ease-in-out hover:scale-105"
         />
-        {project.unitNumber && (
-          <div className="absolute bottom-4 left-4 bg-white/70 backdrop-blur-sm text-gray-900 px-3 py-1 rounded-md text-sm font-semibold">
-            {project.unitNumber}
-          </div>
-        )}
       </motion.div>
 
-      {/* Text Content Column */}
+      {/* --- Text Content --- */}
       <motion.div
         className={`flex flex-col justify-center space-y-4 md:space-y-6 p-6 md:p-12 lg:p-16 ${
           isImageLeft ? "order-2 md:order-2" : "order-2 md:order-1"
         }`}
         variants={contentVariants}
       >
-        <p
-          className="text-sm uppercase tracking-wider font-medium font-sans"
-          style={{ color: ACCENT_COLOR_BROWN }}
-        >
-          {project.category}
-        </p>
-        <h3
-          className="text-3xl md:text-4xl font-serif font-bold leading-tight"
+        {/* --- Main Heading (Area) --- */}
+        <h2
+          className="font-serif font-bold text-3xl md:text-5xl leading-tight relative inline-block"
           style={{ color: PRIMARY_TEXT_COLOR }}
         >
-          {project.name}
-        </h3>
-        <p
-          className="text-lg md:text-xl font-serif italic"
-          style={{ color: PRIMARY_TEXT_COLOR }}
-        >
-          {project.location}
-        </p>
-        <p
-          className="text-base md:text-lg leading-relaxed max-w-lg"
-          style={{ color: SECONDARY_TEXT_COLOR }}
-        >
-          {project.description}
-        </p>
-        <p
-          className="text-sm font-mono break-all"
-          style={{ color: SECONDARY_TEXT_COLOR }}
-        >
-          {project.rera}
-        </p>
+          {project.area}
+          <span
+            className="absolute left-0 -bottom-2 w-20 h-1 rounded-full"
+            style={{ backgroundColor: ACCENT_COLOR_BROWN }}
+          ></span>
+        </h2>
 
-        {/* Extra Points */}
-        {project.extra && (
-          <ul className="mt-2 list-disc list-inside text-gray-700 space-y-1">
-            {project.extra.map((point, idx) => (
-              <li key={idx} className="text-sm">
-                {point}
-              </li>
-            ))}
-          </ul>
+        {/* --- Highlights --- */}
+        <ul className="list-disc list-inside space-y-2 text-base md:text-lg mt-6">
+          {project.highlights.map((item, idx) => (
+            <li key={idx} style={{ color: SECONDARY_TEXT_COLOR }}>
+              {item}
+            </li>
+          ))}
+        </ul>
+
+        {/* --- Approval & Loan Info --- */}
+        <div className="mt-4 space-y-1 text-sm md:text-base font-medium">
+          <p style={{ color: ACCENT_COLOR_BROWN }}>
+            <span className="font-semibold">Approval:</span> {project.approval}
+          </p>
+          <p style={{ color: ACCENT_COLOR_BROWN }}>
+            <span className="font-semibold">Loan Availability:</span>{" "}
+            {project.loanAvailability}
+          </p>
+        </div>
+
+        {/* --- Features --- */}
+        {project.features && (
+          <div className="mt-3">
+            <p
+              className="font-semibold mb-2 text-sm uppercase tracking-wide"
+              style={{ color: ACCENT_COLOR_BROWN }}
+            >
+              Features
+            </p>
+            <ul className="list-disc list-inside space-y-1">
+              {project.features.map((f, i) => (
+                <li key={i} style={{ color: SECONDARY_TEXT_COLOR }}>
+                  {f}
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
 
-        <div className="flex flex-col md:flex-row items-start md:items-center space-y-4 md:space-y-0 md:space-x-6 mt-6">
-          {/* <button
-            className="flex items-center space-x-3 text-lg transition-colors duration-200"
-            style={{ color: ACCENT_COLOR_BROWN, '--hover-color': LINK_HOVER_COLOR }}
-            onMouseOver={e => e.currentTarget.style.color = LINK_HOVER_COLOR}
-            onMouseOut={e => e.currentTarget.style.color = ACCENT_COLOR_BROWN}
-          >
-            <span>View Project</span>
-            <ArrowRight size={20} />
-          </button> */}
-          <a
-            href="/project"
-            className="text-base underline transition-colors duration-200"
-            style={{ color: SECONDARY_TEXT_COLOR }}
-            onMouseOver={(e) =>
-              (e.currentTarget.style.color = PRIMARY_TEXT_COLOR)
-            }
-            onMouseOut={(e) =>
-              (e.currentTarget.style.color = SECONDARY_TEXT_COLOR)
-            }
-          >
-            All Projects
-          </a>
-        </div>
+        {/* --- View All Projects Link --- */}
+        <a
+          href="/project"
+          className="mt-6 inline-block underline transition-colors duration-200 text-lg font-medium"
+          style={{ color: SECONDARY_TEXT_COLOR }}
+          onMouseOver={(e) =>
+            (e.currentTarget.style.color = PRIMARY_TEXT_COLOR)
+          }
+          onMouseOut={(e) =>
+            (e.currentTarget.style.color = SECONDARY_TEXT_COLOR)
+          }
+        >
+          View All Projects
+        </a>
       </motion.div>
     </motion.div>
   );
 };
 
-// --- Main Section Component ---
+// --- Main Overview Section ---
 const ProjectOverviewSection = () => {
   const projects = [
     {
-      name: "My Nagar Sites Mysore by SVP Developers",
-      category: "SVP Developers & Promoters presents MUDA Approved",
-      location: "My Nagar Layout” Bannur Road, Mysore",
-      description:
-        "At ‘My Nagar Layout’ you get site facing of North, East, West with dimensions being 30*40 | 30*50 & 40*60.",
-      rera: "My Nagar Layout” which is surrounded by known Schools, Colleges, Resorts & Residential Layouts. MUDA Approved ‘My Nagar Layout’ offers a rich greenside part of Mysore with wide roads, inclusive of all basic facilities like water, electricity, garden, and more.",
+      area: "Bannur Road, Mysore",
+      highlights: [
+        "Near top schools, colleges, and resorts",
+        "Surrounded by established residential layouts",
+        "Peaceful environment with full amenities",
+      ],
+      approval: "MUDA Approved",
+      loanAvailability: "80% – 85%",
+      features: ["Wide roads", "Water & electricity", "Green surroundings"],
       imageUrl: "/Img/mynagar.png",
-      unitNumber: "#21",
-      extra: ["80%-85% loan available", "Best plot #1 in Bangalore East"],
     },
     {
-      name: "JJ Enclave - Bogadi Road, Mysore",
-      category: "Flagship residential layout on Bogadi Road",
-      location: "Bogadi Road, Mysore",
-      description:
-        "Premium plots for sale in Bogadi Road, Mysore by SVP Developers. A prime investment opportunity in one of Mysore’s fastest-growing areas.",
-      rera: "PRM/KA/RERA/1251/450/PR/170101/008001",
+      area: "Bogadi Road, Mysore",
+      highlights: [
+        "Close to city colleges and upcoming IT hub",
+        "Easy access to Mysore Ring Road",
+        "Rapidly developing residential zone",
+      ],
+      approval: "RERA: PRM/KA/RERA/1251/450/PR/170101/008001",
+      loanAvailability: "Up to 80%",
+      features: ["Premium plots", "Good connectivity", "Ideal for investment"],
       imageUrl: "/Img/jjNagar.png",
-      extra: [
-        "Home loans up to 80%",
-        "Located in rapidly developing Bogadi area",
-      ],
     },
-
     {
-      name: "Vaishakh Lake View Enclave - Yelawala, Mysore",
-      category: "Premium residential plots in Yelawala",
-      location: "Yelawala, Mysore",
-      description:
-        "Explore premium sites for sale in Yelawala, Mysore by SVP Developers & Promoters. Ideal for dream homes, commercial ventures, or smart investments in a fast-developing area.",
-      rera: "PRM/KA/RERA/1252/200/PR/170315/009123",
+      area: "Yelawala, Mysore",
+      highlights: [
+        "Near industries, colleges & temples",
+        "Calm lakeside environment",
+        "Excellent potential for growth",
+      ],
+      approval: "RERA: PRM/KA/RERA/1252/200/PR/170315/009123",
+      loanAvailability: "Up to 85%",
+      features: ["Lake-view plots", "Spacious roads", "Green zone locality"],
       imageUrl: "/Img/Lake.png",
-      unitNumber: "#A7",
-      extra: [
-        "Loan available up to 85%",
-        "Prime location in Yelawala, Mysore",
-        "Ideal for residential or commercial investment",
-      ],
     },
-
     {
-      name: "Shivam Layout - Nanjangud Road, Mysore",
-      category: "Flagship residential layout on Nanjangud Road",
-      location: "Nanjangud Road, Mysore",
-      description:
-        "Premium plots for sale in Nanjangud Road, Mysore by SVP Developers. A perfect opportunity to build your dream home or make a smart investment in a fast-growing area.",
-      rera: "PRM/KA/RERA/1253/600/PR/180520/010005",
+      area: "Nanjangud Road, Mysore",
+      highlights: [
+        "Close to schools and hospitals",
+        "Connected to Mysore-Nanjangud Highway",
+        "Emerging residential corridor",
+      ],
+      approval: "RERA: PRM/KA/RERA/1253/600/PR/180520/010005",
+      loanAvailability: "Up to 80%",
+      features: ["Well-planned layout", "Easy road access", "High resale value"],
       imageUrl: "/Img/shivma.png",
-      extra: [
-        "80% loan available",
-        "Prime plots in Nanjangud Road",
-        "Ideal for home or investment",
-      ],
     },
-
     {
-      name: "Vanasiri - Jettihundi, Mysore",
-      category: "Premium plotted development near Jettihundi",
-      location: "Jettihundi, Mysore",
-      description:
-        "Vanasiri by SVP Developers offers ready-to-move premium plots near Jettihundi, Mysore. Perfect for building your dream home with modern amenities and a serene environment.",
-      rera: "PRM/KA/RERA/1254/100/PR/190708/011011",
-      imageUrl:
-        "/Img/vana.png",
-      unitNumber: "#C3",
-      extra: [
-        "Loan up to 85%",
-        "Ready-to-move premium plots",
-        "Modern living in a natural setting",
+      area: "Jettihundi, Mysore",
+      highlights: [
+        "Close to city colleges & public amenities",
+        "Nature-friendly surroundings",
+        "Ready-to-build plots with appreciation value",
       ],
+      approval: "RERA: PRM/KA/RERA/1254/100/PR/190708/011011",
+      loanAvailability: "Up to 85%",
+      features: ["Modern amenities", "Peaceful setting", "Green landscapes"],
+      imageUrl: "/Img/vana.png",
     },
   ];
 
@@ -219,14 +201,12 @@ const ProjectOverviewSection = () => {
   };
 
   return (
-    <section
-      style={{ backgroundColor: BACKGROUND_COLOR_GOLD }}
-      className="dark:bg-gray-900"
-    >
+    <section style={{ backgroundColor: BACKGROUND_COLOR_GOLD }}>
       {projects.map((project, index) => (
         <ProjectCard key={index} project={project} index={index} />
       ))}
 
+      {/* Scroll-to-Top Button */}
       <motion.button
         className="fixed bottom-8 right-8 p-3 rounded-full shadow-lg z-50 transition-colors duration-200"
         style={{
