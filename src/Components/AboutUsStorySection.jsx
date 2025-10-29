@@ -1,15 +1,12 @@
-import React from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion'; // Import necessary hooks
-import { ArrowUp } from 'lucide-react'; // For the scroll-to-top button
+import React from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowUp } from "lucide-react";
 
-// --- Define Colors for Consistency ---
-const BACKGROUND_COLOR_GOLD = '#FBF8F0';
-const PRIMARY_TEXT_COLOR = '#333333';
-const ACCENT_COLOR_GOLD_TEXT = '#B29272';
-const ACCENT_COLOR_BROWN = '#7D5A4C';
+const BACKGROUND_COLOR_GOLD = "#FBF8F0";
+const PRIMARY_TEXT_COLOR = "#333333";
+const ACCENT_COLOR_GOLD_TEXT = "#B29272";
+const ACCENT_COLOR_BROWN = "#7D5A4C";
 
-
-// --- Data for the Image Gallery ---
 const galleryImages = [
   {
     src: "/Img/mynagar.png",
@@ -48,18 +45,17 @@ const galleryImages = [
   },
 ];
 
-
-// --- Motion Variants for Headline Text (Entrance Animation - retained) ---
+// --- Updated Motion Variants for Headline Text (Now slides from left) ---
 const textVariants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, x: -80, y: 30 }, // Comes from left + slightly below
   visible: {
     opacity: 1,
+    x: 0,
     y: 0,
-    transition: { duration: 0.7, ease: "easeOut" }
-  }
+    transition: { duration: 0.9, ease: "easeOut" },
+  },
 };
 
-// --- Motion Variants for Image Cards (Entrance Animation - retained) ---
 const imageCardVariants = {
   hidden: (initialY) => ({ opacity: 0, y: initialY + 50, scale: 0.9 }),
   visible: {
@@ -71,29 +67,21 @@ const imageCardVariants = {
       stiffness: 100,
       damping: 10,
       duration: 0.8,
-    }
-  }
+    },
+  },
 };
 
-
-// --- Main About Us Story Section Component ---
 const AboutUsStorySection = () => {
-  // 1. Get Scroll Progress
   const { scrollYProgress } = useScroll();
 
-  // 2. Parallax Transform for Headline (moves 50px up over the scroll range)
+  // Parallax transforms
   const headlineY = useTransform(scrollYProgress, [0, 1], [0, 50]);
-  
-  // 3. Simulated Parallax Transform for Image Grid (moves 100px up over the scroll range)
-  // We'll use a local scroll target (ref) for more control in a larger app, 
-  // but for simplicity here, we'll use a global scroll transform.
-  const imageGridY = useTransform(scrollYProgress, [0, 1], [0, -100]); 
+  const imageGridY = useTransform(scrollYProgress, [0, 1], [0, -100]);
 
-  // Function to scroll to top
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: "smooth"
+      behavior: "smooth",
     });
   };
 
@@ -103,11 +91,10 @@ const AboutUsStorySection = () => {
       className="py-20 md:py-32 overflow-hidden relative"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        
-        {/* Headline Section - Now with Scroll-based Parallax */}
-        <motion.div 
-            className="max-w-4xl mb-20 md:mb-28 lg:mb-36 mx-auto md:mx-0 text-center md:text-left"
-            style={{ y: headlineY }} // Apply the parallax effect here
+        {/* Headline Section - Comes from Left on Scroll */}
+        <motion.div
+          className="max-w-4xl mb-20 md:mb-28 lg:mb-36 mx-auto md:mx-0 text-center md:text-left"
+          style={{ y: headlineY }}
         >
           <motion.h2
             className="text-4xl md:text-5xl lg:text-6xl font-serif font-light leading-tight"
@@ -117,30 +104,31 @@ const AboutUsStorySection = () => {
             whileInView="visible"
             viewport={{ once: true, amount: 0.5 }}
           >
-            FIND YOUR PERFECT PLOT <br />
-            IN THRIVING NEIGHBORHOODS<br />
-             AND CITIES LIKE MYSORE & BANGALORE <motion.span
+            Find your perfect plot <br />
+            In thriving neighborhoods <br />
+            And cities like Mysore & Bangalore{" "}
+            <motion.span
               className="inline-block font-script italic relative z-10"
-              style={{ color: ACCENT_COLOR_GOLD_TEXT, fontFamily: 'serif' }}
+              style={{ color: ACCENT_COLOR_GOLD_TEXT, fontFamily: "serif" }}
               variants={textVariants}
               transition={{ delay: 0.4, duration: 0.7, ease: "easeOut" }}
             >
-              Stories & History
+              Stories & history
             </motion.span>
           </motion.h2>
         </motion.div>
 
-        {/* Image Gallery Grid - Now with Scroll-based Lift */}
-        <motion.div 
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 justify-center items-end"
-            style={{ y: imageGridY }} // Apply the parallax lift effect here
+        {/* Image Gallery Grid */}
+        <motion.div
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 justify-center items-end"
+          style={{ y: imageGridY }}
         >
           {galleryImages.map((image, index) => (
             <motion.div
               key={index}
               className="relative w-full overflow-hidden group cursor-pointer"
               style={{
-                height: index % 2 === 0 ? '280px' : '320px',
+                height: index % 2 === 0 ? "280px" : "320px",
                 marginBottom: image.initialY,
               }}
               variants={imageCardVariants}
@@ -149,14 +137,17 @@ const AboutUsStorySection = () => {
               viewport={{ once: true, amount: 0.4 }}
               custom={image.initialY}
               transition={{ delay: image.delay }}
-              whileHover={{ scale: 1.03, zIndex: 10, boxShadow: "0 10px 20px rgba(0,0,0,0.2)" }}
+              whileHover={{
+                scale: 1.03,
+                zIndex: 10,
+                boxShadow: "0 10px 20px rgba(0,0,0,0.2)",
+              }}
             >
               <img
                 src={image.src}
                 alt={image.alt}
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
               />
-              {/* Optional: Caption Overlay on Hover */}
               <div className="absolute inset-0 bg-black bg-opacity-40 flex items-end p-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <p className="text-sm font-semibold">{image.caption}</p>
               </div>
@@ -165,10 +156,13 @@ const AboutUsStorySection = () => {
         </motion.div>
       </div>
 
-      {/* Scroll to Top Button (reused) */}
+      {/* Scroll to Top Button */}
       <motion.button
         className="fixed bottom-8 right-8 p-3 rounded-full shadow-lg z-50 transition-colors duration-200"
-        style={{ backgroundColor: ACCENT_COLOR_BROWN, color: BACKGROUND_COLOR_GOLD }}
+        style={{
+          backgroundColor: ACCENT_COLOR_BROWN,
+          color: BACKGROUND_COLOR_GOLD,
+        }}
         onClick={scrollToTop}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}

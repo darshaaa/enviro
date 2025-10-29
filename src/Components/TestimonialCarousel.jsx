@@ -6,33 +6,46 @@ import { ArrowLeft, ArrowRight, Star } from 'lucide-react';
 const testimonials = [
   {
     id: 1,
-    quote: "The team didn't just find us a house; they found us a community. The process was seamless, transparent, and truly felt guided by experts.",
-    name: "Sarah & David H.",
-    title: "Home Buyer, Central Park Residences",
+    quote:
+      "The team helped us find our dream villa in Mysuru. They handled everything from site visits to documentation with complete transparency.",
+    name: "Raghavendra & Kavya M.",
+    title: "Home Buyers, Royal Enclave Mysore",
     rating: 5,
   },
   {
     id: 2,
-    quote: "Our investment property closed quicker than expected, thanks to their proactive approach. Excellent ROI analysis and support from start to finish.",
-    name: "Michael Chen",
-    title: "Real Estate Investor",
+    quote:
+      "Their professional approach made investing in plots near Bannur Road extremely easy. The ROI analysis and loan guidance were top-notch.",
+    name: "S. Prakash Kumar",
+    title: "Real Estate Investor, Bengaluru",
     rating: 5,
   },
   {
     id: 3,
-    quote: "Selling our home was stress-free. The marketing was top-tier, featuring professional photography and virtual tours that drove serious interest.",
-    name: "Aisha Sharma",
-    title: "Home Seller, Heritage Row",
+    quote:
+      "I was amazed at how smooth the selling process was. The marketing team used drone photography and digital promotions that brought serious buyers quickly.",
+    name: "Anitha Rajan",
+    title: "Home Seller, Vijayanagar Layout",
     rating: 4,
   },
   {
     id: 4,
-    quote: "They provided invaluable guidance on sustainable upgrades, which significantly boosted our property's value and appeal to modern buyers.",
-    name: "James K.",
-    title: "Commercial Property Owner",
+    quote:
+      "They guided me through eco-friendly upgrades and solar installation for my commercial space, boosting both value and tenant appeal.",
+    name: "Dr. Mahesh K. R.",
+    title: "Commercial Property Owner, Mandya",
+    rating: 5,
+  },
+  {
+    id: 5,
+    quote:
+      "Very professional and friendly service! They understood my family's needs perfectly and found the right plot near schools and temples.",
+    name: "Lakshmi Narayanan",
+    title: "Home Buyer, Srirangapatna",
     rating: 5,
   },
 ];
+
 
 // --- Custom 3D Card Animation Variants ---
 const cardVariants = {

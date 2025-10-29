@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, Droplet, Trees, Home, Building2, School, Route, Zap } from "lucide-react"; // ✅ Replaced Road with Route
 
 // --- Color Palette ---
 const BACKGROUND_COLOR_GOLD = "#FBF8F0";
@@ -8,6 +8,19 @@ const PRIMARY_TEXT_COLOR = "#333333";
 const SECONDARY_TEXT_COLOR = "#666666";
 const ACCENT_COLOR_BROWN = "#7D5A4C";
 const LINK_HOVER_COLOR = "#B29272";
+
+// --- Icon Mapper (to automatically assign icons based on keywords) ---
+const getFeatureIcon = (feature) => {
+  const lower = feature.toLowerCase();
+  if (lower.includes("water")) return <Droplet size={18} />;
+  if (lower.includes("electric")) return <Zap size={18} />;
+  if (lower.includes("road")) return <Route size={18} />; // ✅ replaced Road → Route
+  if (lower.includes("green") || lower.includes("lake")) return <Trees size={18} />;
+  if (lower.includes("plot") || lower.includes("layout")) return <Home size={18} />;
+  if (lower.includes("school") || lower.includes("college")) return <School size={18} />;
+  if (lower.includes("connectivity") || lower.includes("hub")) return <Building2 size={18} />;
+  return <Trees size={18} />;
+};
 
 // --- Project Card Component ---
 const ProjectCard = ({ project, index }) => {
@@ -74,10 +87,15 @@ const ProjectCard = ({ project, index }) => {
         </h2>
 
         {/* --- Highlights --- */}
-        <ul className="list-disc list-inside space-y-2 text-base md:text-lg mt-6">
+        <ul className="list-none space-y-3 mt-6">
           {project.highlights.map((item, idx) => (
-            <li key={idx} style={{ color: SECONDARY_TEXT_COLOR }}>
-              {item}
+            <li
+              key={idx}
+              className="flex items-center gap-3 text-base md:text-lg"
+              style={{ color: SECONDARY_TEXT_COLOR }}
+            >
+              {getFeatureIcon(item)}
+              <span>{item}</span>
             </li>
           ))}
         </ul>
@@ -93,19 +111,24 @@ const ProjectCard = ({ project, index }) => {
           </p>
         </div>
 
-        {/* --- Features --- */}
+        {/* --- Features with Icons --- */}
         {project.features && (
-          <div className="mt-3">
+          <div className="mt-4">
             <p
-              className="font-semibold mb-2 text-sm uppercase tracking-wide"
+              className="font-semibold mb-3 text-sm uppercase tracking-wide"
               style={{ color: ACCENT_COLOR_BROWN }}
             >
               Features
             </p>
-            <ul className="list-disc list-inside space-y-1">
+            <ul className="space-y-2">
               {project.features.map((f, i) => (
-                <li key={i} style={{ color: SECONDARY_TEXT_COLOR }}>
-                  {f}
+                <li
+                  key={i}
+                  className="flex items-center gap-3 text-base md:text-lg"
+                  style={{ color: SECONDARY_TEXT_COLOR }}
+                >
+                  {getFeatureIcon(f)}
+                  <span>{f}</span>
                 </li>
               ))}
             </ul>

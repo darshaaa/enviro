@@ -13,9 +13,9 @@ const LandingPage = () => {
     <div className="overflow-x-hidden">
       <Navbar />
       <Herosection />
-      <ProjectOverviewSection />
       <WhyChooseUsSection />
       <AboutUsStorySection />
+      <ProjectOverviewSection />
       <LeadershipTimeline />
       <TestimonialCarousel />
       <Footer />

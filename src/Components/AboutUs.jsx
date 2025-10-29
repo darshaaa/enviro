@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Target, Users, Zap, Award } from "lucide-react";
+import { Building2, Leaf, Handshake, Scale } from "lucide-react";
 import Navbar from "../Router/Navbar";
 import Footer from "./Footer";
 
@@ -14,28 +14,28 @@ const HIGHLIGHT_COLOR_LIGHT = "#E0CCB8";
 // --- Data for Core Values ---
 const coreValues = [
   {
-    icon: <Target size={32} style={{ color: ACCENT_COLOR_BROWN }} />,
-    title: "Our Mission",
+    icon: <Leaf size={32} style={{ color: ACCENT_COLOR_BROWN }} />,
+    title: "Sustainable Communities",
     description:
-      "To craft unparalleled digital experiences that are innovative, reliable, and tailored to the unique vision of each client.",
+      "We design eco-conscious layouts that blend green spaces, wide roads, and natural landscapes to promote balanced living.",
   },
   {
-    icon: <Zap size={32} style={{ color: ACCENT_COLOR_BROWN }} />,
-    title: "Innovation",
+    icon: <Building2 size={32} style={{ color: ACCENT_COLOR_BROWN }} />,
+    title: "Innovative Designs",
     description:
-      "We constantly explore emerging technologies to deliver cutting-edge solutions that drive growth and set new industry standards.",
+      "Our developments reflect contemporary design thinking while staying rooted in Mysuru’s rich architectural heritage.",
   },
   {
-    icon: <Users size={32} style={{ color: ACCENT_COLOR_BROWN }} />,
-    title: "Collaboration",
+    icon: <Handshake size={32} style={{ color: ACCENT_COLOR_BROWN }} />,
+    title: "Customer Commitment",
     description:
-      "We believe the best results come from true partnership, working closely with our clients at every stage of the process.",
+      "Every client becomes part of the TrueValue family — we ensure transparency, trust, and genuine support at every step.",
   },
   {
-    icon: <Award size={32} style={{ color: ACCENT_COLOR_BROWN }} />,
-    title: "Excellence",
+    icon: <Scale size={32} style={{ color: ACCENT_COLOR_BROWN }} />,
+    title: "Ethical Practices",
     description:
-      "From concept to completion, we are committed to the highest standards of quality, ensuring a flawless and impactful final product.",
+      "Integrity is our foundation. We uphold fairness, clear legal processes, and honest communication in all we do.",
   },
 ];
 
@@ -74,7 +74,7 @@ const AboutUs = () => {
       <Navbar />
       <section
         style={{ backgroundColor: BACKGROUND_COLOR_GOLD }}
-        className="py-24 md:py-32 overflow-hidden"
+        className="py-24 md:py-36 overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           {/* --- Section Header --- */}
@@ -86,7 +86,7 @@ const AboutUs = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              About Our Journey
+              About TrueValue Developers & Promoters
             </motion.h2>
             <motion.p
               className="text-lg md:text-xl max-w-3xl mx-auto"
@@ -95,9 +95,8 @@ const AboutUs = () => {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              We are a team of passionate creators, thinkers, and innovators
-              dedicated to building a better future through design and
-              technology.
+              Building trust and transforming Mysuru’s landscape since 1993 — led
+              by the vision of <strong>Mrs. Anitha R. R.</strong>
             </motion.p>
           </div>
 
@@ -112,8 +111,8 @@ const AboutUs = () => {
               viewport={{ once: true, amount: 0.3 }}
             >
               <img
-                src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=2832&auto=format&fit=crop"
-                alt="Our team collaborating in a modern office"
+                src=""
+                alt="Modern real estate development in Mysuru"
                 className="w-full h-full object-cover object-center"
               />
             </motion.div>
@@ -129,29 +128,52 @@ const AboutUs = () => {
                 className="text-3xl font-serif font-bold mb-6"
                 style={{ color: PRIMARY_TEXT_COLOR }}
               >
-                From a Bold Idea to a Thriving Reality
+                A Legacy of Trust & Excellence
               </h3>
               <p
                 className="text-lg mb-4 leading-relaxed"
                 style={{ color: SECONDARY_TEXT_COLOR }}
               >
-                Founded in 2010, our company was born from a shared belief that
-                technology could be more human-centric and design more
-                intuitive. We started in a small garage with a big vision — to
-                bridge the gap between complex challenges and elegant,
-                user-friendly solutions.
+                For over three decades, <strong>TrueValue Developers & Promoters</strong> 
+                has been a trusted name in Mysuru’s real estate story. Founded by 
+                <strong> Mrs. Anitha R. R.</strong> in 1993, our journey began with a 
+                vision to create living spaces that blend the city’s cultural charm 
+                with modern aspirations.
               </p>
               <p
                 className="text-lg leading-relaxed"
                 style={{ color: SECONDARY_TEXT_COLOR }}
               >
-                Today, we have grown into a diverse team of experts who have
-                successfully launched hundreds of projects — but our core
-                principles of creativity and client-focused service remain
-                unchanged.
+                What started as a humble initiative has evolved into a brand 
+                synonymous with integrity, quality, and long-term value — helping 
+                thousands of families and investors turn their dreams into reality.
               </p>
             </motion.div>
           </div>
+
+          {/* --- Our Philosophy Section --- */}
+          <motion.div
+            className="max-w-4xl mx-auto text-center mb-20"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true, amount: 0.4 }}
+          >
+            <h3
+              className="text-3xl font-serif font-bold mb-6"
+              style={{ color: PRIMARY_TEXT_COLOR }}
+            >
+              Our Philosophy
+            </h3>
+            <p
+              className="text-lg leading-relaxed"
+              style={{ color: SECONDARY_TEXT_COLOR }}
+            >
+              At TrueValue, owning land isn’t just an investment — it’s an
+              emotional milestone. We focus on creating value-driven, sustainable
+              communities that stand the test of time and foster belonging.
+            </p>
+          </motion.div>
 
           {/* --- Core Values Section --- */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -159,6 +181,38 @@ const AboutUs = () => {
               <ValueCard key={index} {...value} index={index} />
             ))}
           </div>
+
+          {/* --- Legacy and Future --- */}
+          <motion.div
+            className="max-w-5xl mx-auto text-center mt-24"
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true, amount: 0.3 }}
+          >
+            <h3
+              className="text-3xl font-serif font-bold mb-6"
+              style={{ color: PRIMARY_TEXT_COLOR }}
+            >
+              Our Legacy & The Road Ahead
+            </h3>
+            <p
+              className="text-lg mb-4 leading-relaxed"
+              style={{ color: SECONDARY_TEXT_COLOR }}
+            >
+              Over 30 years, TrueValue Developers, has transformed landscapes across 
+              Mysuru — creating well-planned layouts, sustainable communities, and 
+              reliable investments for generations.
+            </p>
+            <p
+              className="text-lg leading-relaxed"
+              style={{ color: SECONDARY_TEXT_COLOR }}
+            >
+              Guided by Mrs. Anitha R. R.’s vision, we continue to shape Mysuru’s 
+              future with developments that balance nature, design, and modern living — 
+              embodying our name: <strong>TrueValue</strong>.
+            </p>
+          </motion.div>
         </div>
       </section>
       <Footer />

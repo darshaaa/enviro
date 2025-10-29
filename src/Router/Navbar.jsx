@@ -4,13 +4,13 @@ import { Menu, X } from "lucide-react";
 
 // Define your navigation links with their corresponding 'href' values
 const NAV_LINKS = [
-  { name: "HOME", href: "/" },
-  { name: "ABOUT US", href: "/About" },
-  { name: "PROJECTS", href: "/project" },
-  { name: "SERVICES", href: "/services" },
-  // { name: "NEWSLETTER", href: "#newsletter" },
-  { name: "CONTACT", href: "/contact" },
+  { name: "Home", href: "/" },
+  { name: "About Us", href: "/About" },
+  { name: "Projects", href: "/project" },
+  { name: "Services", href: "/services" },
+  { name: "Contact", href: "/contact" },
 ];
+
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -74,7 +74,7 @@ const Navbar = () => {
               scrolled ? "text-black/80 hover:text-black" : "text-white/90 hover:text-white"
             }`}
           >
-            CONTACT&nbsp;US
+            Contact&nbsp;Us
           </a>
 
           {/* Menu Button */}
