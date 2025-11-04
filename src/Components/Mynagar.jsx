@@ -133,11 +133,7 @@ const MyNagar = () => {
             . My Nagar Layout blends nature and modern living — perfect for your
             dream home.
           </p>
-          {/* Optional: Add a button here if needed for About section */}
-          <button className="inline-flex items-center bg-[#f4b860] text-[#0a2e3d] font-bold py-3 px-6 rounded-full text-md
-                       shadow-md hover:bg-[#e0a752] hover:scale-105 transition-all duration-300 mt-4 group">
-            Learn More <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
-          </button>
+          
         </motion.div>
       </section>
 

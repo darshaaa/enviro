@@ -22,13 +22,6 @@ const SERVICES_DATA = [
     delay: 0.2,
   },
   {
-    icon: Home,
-    title: "Integrated Residential Development",
-    description:
-      "End-to-end construction and development of luxury villas, premium apartments, and integrated townships.",
-    delay: 0.3,
-  },
-  {
     icon: DollarSign,
     title: "Financial & Investment Advisory",
     description:
