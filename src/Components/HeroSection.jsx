@@ -11,6 +11,8 @@ const Herosection = () => {
         autoPlay
         muted
         loop
+        preload="auto"
+        playsInline
       ></video>
 
       {/* Overlay */}
