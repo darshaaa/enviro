@@ -55,7 +55,7 @@ const Navbar = () => {
           <img
             src={logo}
             alt="JR Logo"
-            className="w-10 h-10 object-contain rounded-2xl"
+            className="w-10 h-10 object-contain rounded-2xl transform scale-150"
           />
           <span
             className={`text-lg md:text-xl font-semibold tracking-wide transition-colors ${
