@@ -14,11 +14,18 @@ const SERVICES_DATA = [
       "Strategic identification and acquisition of high-potential, clear-title land parcels for future development projects.",
     delay: 0.1,
   },
+   {
+    icon: Briefcase,
+    title: "Real Estate Brokerage & Sales",
+    description:
+      "Professional assistance in buying and selling residential and commercial plots with complete transparency and trust.",
+    delay: 0.2,
+  },
   {
     icon: DraftingCompass,
-    title: "Architectural & Design Planning",
+    title: "Residential Plot Sales",
     description:
-      "Innovative and sustainable project design, from master planning to detailed architectural blueprints for modern living.",
+      "Offering premium residential plots in well-connected and fast-growing localities, ideal for building your dream home or securing a future investment.",
     delay: 0.2,
   },
   {

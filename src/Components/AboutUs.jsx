@@ -111,7 +111,7 @@ const AboutUs = () => {
               viewport={{ once: true, amount: 0.3 }}
             >
               <img
-                src=""
+                src="https://media.istockphoto.com/id/2240575689/photo/aerial-view-of-rural-housing-in-fuentes-de-valdepero-surrounded-by-green-fields.jpg?s=2048x2048&w=is&k=20&c=u0p6tuVf6b19W10z7N2fa9ZyGkPAPlqETOO103UrW7g="
                 alt="Modern real estate development in Mysuru"
                 className="w-full h-full object-cover object-center"
               />

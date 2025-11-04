@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import logo from "../assets/logo.jpg";
 
 // Define your navigation links with their corresponding 'href' values
 const NAV_LINKS = [
@@ -52,7 +53,7 @@ const Navbar = () => {
         {/* Left: Logo */}
         <div className="flex items-center gap-3">
           <img
-            src="https://imgs.search.brave.com/NCQ_XGFnTeC1VsyNl-NZ-8fnUuN-tcVEhFzWp1P22KI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzcxL2Iz/L2U0LzcxYjNlNDE1/OTg5MmJiMzE5Mjky/YWIzYjc2OTAwOTMw/LmpwZw"
+            src={logo}
             alt="JR Logo"
             className="w-10 h-10 object-contain rounded-2xl"
           />

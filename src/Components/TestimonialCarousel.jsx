@@ -7,7 +7,7 @@ const testimonials = [
   {
     id: 1,
     quote:
-      "The team helped us find our dream villa in Mysuru. They handled everything from site visits to documentation with complete transparency.",
+      "The team helped us find our dream plots in Mysuru. They handled everything from site visits to documentation with complete transparency.",
     name: "Raghavendra & Kavya M.",
     title: "Home Buyers, Royal Enclave Mysore",
     rating: 5,

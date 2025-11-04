@@ -38,9 +38,9 @@ const Herosection = () => {
           transition={{ delay: 1, duration: 1 }}
           className="mt-8 text-base md:text-lg text-gray-200 max-w-4xl leading-relaxed"
         >
-          Step into your own slice of paradise. We are committed to transforming
-          your dream plot into a home that blends functionality, beauty, and
-          harmony with your way of life.
+          Step into your own slice of paradise. We’re dedicated to turning your
+          dream plot into a reality , built on trust, full support, easy loan
+          assistance, and the best price guaranteed.
         </motion.p>
 
         {/* <p className="mt-10 text-xs text-gray-300">
